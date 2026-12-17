@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_m.html' import track_row, track_tile, card, bubble, searchbar, adbar, shelf_head, empty_tracks %}
+{% block content %}
+<div class="hero"><h1>{{ hello }}{% if me %}, {{ me.nick }}{% endif %}!</h1>
+  <p class="mut mb-3">Что послушаем сегодня?</p>
+  {{ searchbar(q, 'Найти трек, исполнителя или плейлист') }}</div>
+{{ adbar() }}
+{% if q %}
+  <h2>Треки по запросу “{{ q }}”</h2>
+  <div class="mb-3 mt-2" data-queue id="q-tracks">{% for r in tracks %}{{ track_row(r, loop.index) }}{% else %}<div class="mut p-3">{{ empty_tracks(q) }}</div>{% endfor %}</div>
+  {% if artists %}{{ shelf_head('Исполнители') }}<div class="shelf">{% for r in artists %}{{ bubble(r) }}{% endfor %}</div>{% endif %}
+  {% if playlists %}{{ shelf_head('Плейлисты') }}<div class="shelf">{% for r in playlists %}{{ card(T['playlist'], r) }}{% endfor %}</div>{% endif %}
+{% else %}
+  {{ shelf_head('Новые релизы', url_for('listing', table='track'), 'Все треки') }}
+  {% if tracks %}<div class="shelf" data-queue>{% for r in tracks %}{{ track_tile(r) }}{% endfor %}</div>
+  {% else %}<div class="card-s p-4 mut">{{ empty_tracks('') }}</div>{% endif %}
+
+{% if chart %}
+  {{ shelf_head('Топ чарта · ' ~ (chart_month|month_ru), url_for('charts'), 'Весь чарт') }}
+  <div class="shelf" data-queue>{% for r in chart %}{{ track_tile(r, r.pos) }}{% endfor %}</div>
+  {% endif %}
+
+  {{ shelf_head('Плейлисты', url_for('listing', table='playlist'), 'Все плейлисты') }}
+  <div class="shelf">{% for r in playlists %}{{ card(T['playlist'], r) }}{% else %}<div class="mut">Пока нет плейлистов</div>{% endfor %}</div>
+
+  {{ shelf_head('Исполнители', url_for('listing', table='artist'), 'Все исполнители') }}
+  <div class="shelf">{% for r in artists %}{{ bubble(r) }}{% endfor %}</div>
+{% endif %}
+{% endblock %}

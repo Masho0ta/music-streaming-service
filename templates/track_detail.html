@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% from '_m.html' import track_row, cover, favbtn, adbar, acts %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block content %}
+{{ adbar() }}
+<div class="hero-d">
+  {{ cover(r.cover, r.title, 'xl') }}
+  <div class="meta">
+    <div class="kind">Трек{% if r.status != 'Опубликован' %} · <span class="chip {{ 'r' if r.status in ('Снят','Отклонён') else 'y' }}">{{ r.status }}</span>{% endif %}</div>
+    <h1 class="mb-2">{{ r.title }}</h1>
+    <div class="mb-2"><a href="{{ url_for('artist_detail', aid=r.main_artist_id) }}" class="fw-semibold">{{ r.artist }}</a>
+      {% for f in feats %}, <a href="{{ url_for('artist_detail', aid=f.artist_id) }}">{{ f.name }}</a>{% endfor %}</div>
+    <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+      <span class="chip">{{ r.genre }}</span><span class="age">{{ r.age }}</span><span class="chip">{{ r.duration_sec|mmss }}</span>
+      {% if info.label %}<span class="chip">Лейбл: {{ info.label }}</span>{% endif %}
+      {% if info.published_at %}<span class="chip">Релиз: {{ info.published_at.strftime('%d.%m.%Y') }}</span>{% endif %}</div>
+    <div class="d-flex flex-wrap gap-2 align-items-center" id="tq" data-queue>
+      <button class="btn btn-ya btn-play" {{ 'disabled' if r._dead }} data-id="{{ r.track_id }}" data-src="{{ r.audio_url }}" data-title="{{ r.title }}" data-artist="{{ r.artist }}" data-cover="{{ r.cover or '' }}"><i class="bi bi-play-fill"></i> Слушать</button>
+      {% if r.status == 'Опубликован' %}{{ favbtn('track', r.track_id, r.fav) }}{% endif %}
+      {% if playlists %}
+      <form method="post" action="{{ url_for('add_to_playlist', tid=r.track_id) }}" class="d-flex gap-2 m-0">
+        <select name="pid" class="form-select form-select-sm" style="width:auto" required aria-label="Плейлист">
+          {% for p in playlists %}<option value="{{ p.playlist_id }}">{{ p.title }}</option>{% endfor %}</select>
+        <button class="btn btn-gh btn-sm"><i class="bi bi-plus-lg"></i> Добавить в плейлист</button></form>
+      {% endif %}
+      {{ acts(T['track'], r) }}
+    </div>
+  </div>
+</div>
+
+{% if persons %}<h2 class="mt-4 mb-2">Авторы</h2>
+<div class="d-flex flex-wrap gap-2">{% for p in persons %}<span class="chip">{{ p.name }} · {{ p.role }}</span>{% endfor %}</div>{% endif %}
+
+<h2 class="mt-4 mb-2">Текст песни</h2>
+{% for l in lyrics %}<div class="card-s p-3 lyric mb-2">{{ l.text }}</div>{% else %}<div class="mut">Текст пока не добавлен.</div>{% endfor %}
+{% if me and (is_role(4) or (is_role(2) and r.proposed_by == me.id)) %}
+  <div class="mt-2">
+    {% if lyrics %}
+      <a class="btn btn-gh btn-sm" href="{{ url_for('edit', table='lyric', pk=lyrics[0].lyric_id) }}">Изменить текст</a>
+    {% else %}
+      <a class="btn btn-gh btn-sm" href="{{ url_for('new', table='lyric', track_id=r.track_id) }}">Добавить текст</a>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if similar %}<h2 class="mt-4 mb-2">Похожие треки</h2>
+<div class="card-s p-2" data-queue>{% for s in similar %}{{ track_row(s, loop.index) }}{% endfor %}</div>{% endif %}
+
+{% if history %}<details class="svc"><summary>История модерации</summary>
+  <table class="table table-sm mt-2"><thead><tr><th>Дата</th><th>Решение</th><th>Причина</th><th>Модератор</th></tr></thead>
+  <tbody>{% for h in history %}<tr><td>{{ h.decided_at|dtf }}</td><td>{{ h.decision }}</td><td>{{ h.reason or '—' }}</td><td>{{ h.nickname }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
+
+{% if is_staff() %}<details class="svc"><summary>Служебная информация (только сотрудникам)</summary>
+  <dl class="row mt-2 mb-0">
+    <dt class="col-sm-3 mut">ID трека</dt><dd class="col-sm-9">{{ r.track_id }}</dd>
+    <dt class="col-sm-3 mut">Статус</dt><dd class="col-sm-9">{{ r.status }}</dd>
+    <dt class="col-sm-3 mut">Предложил</dt><dd class="col-sm-9">{{ info.proposer }}</dd>
+    <dt class="col-sm-3 mut">Создан</dt><dd class="col-sm-9">{{ info.created_at|dtf }}</dd>
+    <dt class="col-sm-3 mut">Источник фонограммы</dt><dd class="col-sm-9">{{ info.phonogram_source or '—' }}</dd>
+    <dt class="col-sm-3 mut">Аудио (URL)</dt><dd class="col-sm-9 text-break">{{ info.audio_url }}</dd>
+  </dl></details>{% endif %}
+{% endblock %}

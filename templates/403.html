@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+<div class="hero"><h1>403 — доступ запрещён</h1>
+  <p class="mut mb-3">Действие недоступно для вашей роли. Данные не изменены.</p>
+  <a class="btn btn-ya" href="{{ url_for('home') }}">На главную</a>
+  {% if not me %}<a class="btn btn-gh ms-2" href="{{ url_for('login') }}">Войти</a>{% endif %}</div>
+{% endblock %}

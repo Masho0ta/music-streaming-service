@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from '_m.html' import cover, acts, track_row, card, searchbar, adbar, empty_tracks %}
+{% block title %}{{ heading or t.title }}{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>{{ 'Мои треки' if mine else 'Очередь модерации' if status == 'На модерации' else t.title }}</h1>
+  <div class="d-flex gap-2 flex-wrap">
+    {% if t.view == 'tracks' %}{{ searchbar(q, 'Название трека или исполнителя') }}
+    {% elif t.name == 'artist' %}{{ searchbar(q, 'Имя исполнителя') }}
+    {% elif t.name == 'playlist' %}{{ searchbar(q, 'Название плейлиста') }}
+    {% else %}<input id="flt" class="form-control" placeholder="Поиск на странице…">{% endif %}
+    {% if can_new(t.name) %}<a class="btn btn-ya text-nowrap" href="{{ url_for('new', table=t.name) }}"><i class="bi bi-plus-lg"></i> {{ 'Предложить трек' if t.name == 'track' else 'Добавить' }}</a>{% endif %}
+  </div>
+</div>
+{% if group and is_staff() and not t.view in ('tracks','cards') %}<div class="tabs">{% for n in group if can_view(n) %}<a class="{{ 'on' if n==t.name }}" href="{{ url_for('listing', table=n) }}">{{ T[n].title }}</a>{% endfor %}</div>{% endif %}
+{% if t.view == 'tracks' %}{{ adbar() }}{% endif %}
+{% if t.ro %}<div class="note"><i class="bi bi-lock"></i> Только чтение: платежи и возвраты нельзя создавать, изменять и удалять через приложение.</div>
+{% elif view_only(t.name) %}<div class="note"><i class="bi bi-eye"></i> Раздел только для просмотра: записи создаёт система.</div>
+{% elif t.view == 'table' and not can_new(t.name) and is_staff() %} <div class="note"><i class="bi bi-person-lock"></i> {{ 'Для изменения данных этого раздела не хватает прав.' if me else 'Войдите в систему, чтобы изменять данные.' }}</div>{% endif %}
+
+{% if t.view == 'tracks' %}
+  {% if is_staff() %}<div class="tabs">
+    <a class="{{ 'on' if not status }}" href="{{ url_for('listing', table='track') }}">Все</a>
+    {% for s in TRACK_STATUSES %}<a class="{{ 'on' if status == s }}" href="{{ url_for('listing', table='track', status=s) }}">{{ s }}</a>{% endfor %}</div>{% endif %}
+      {% if is_staff() %}<div class="mut small mb-2">Режим сотрудника: показаны все треки, включая снятые и на модерации.</div>{% endif %}
+
+  <div class="card-s p-2" data-queue id="tl">{% for r in rows %}{{ track_row(r, loop.index) }}{% else %}<div class="mut p-4 text-center">{{ empty_tracks(q) }}</div>{% endfor %}</div>
+{% elif t.view == 'cards' %}
+  <div class="grid">{% for r in rows %}{{ card(t, r) }}{% else %}<div class="mut">{% if q %}Ничего не найдено по запросу “{{ q }}”{% else %}Нет записей{% endif %}</div>{% endfor %}</div>
+{% else %}
+  <div class="card-s"><div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr><th class="mut"></th>{% for c in t.cols if 'l' not in c.f %}<th>{{ c.label.split(' (')[0] }}</th>{% endfor %}{% if not t.ro and not view_only(t.name) %}<th></th>{% endif %}</tr></thead>
+    <tbody>{% for r in rows %}<tr class="flt-item {{ 'dead' if r._dead }}"><td></td>
+      {% for c in t.cols if 'l' not in c.f %}<td title="{{ r[c.n] if c.t=='area' }}">
+        {% if c.t.startswith('fk:') %}{% if r[c.n ~ '__i'] %}<img class="thumb" src="{{ r[c.n ~ '__i'] }}" alt="" onerror="this.remove()">{% endif %}{{ r[c.n ~ '__l'] if r[c.n ~ '__l'] is not none else '—' }}
+        {% elif t.name == 'image' and c.n == 'url' %}<img class="thumb" src="{{ r.url }}" alt="" onerror="this.remove()">{{ r.url }}
+        {% else %}{{ r[c.n]|fmt(c) }}{% endif %}</td>{% endfor %}
+      {% if not t.ro and not view_only(t.name) %}<td>{{ acts(t, r) }}</td>{% endif %}</tr>
+    {% else %}<tr><td colspan="99" class="mut text-center p-4">Нет записей</td></tr>{% endfor %}</tbody>
+  </table></div></div>
+  {% if rows|length >= 500 %}<div class="mut small mt-2">Показаны первые 500 записей.</div>{% endif %}
+{% endif %}
+{% endblock %}

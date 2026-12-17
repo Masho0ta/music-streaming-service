@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from '_m.html' import track_row, adbar %}
+{% block title %}Чарты{% endblock %}
+{% block content %}
+<div class="head"><h1>Чарт «Мы.музыка»</h1>
+  {% if months %}<form method="get" class="d-flex gap-2 m-0"><select name="m" class="form-select" onchange="this.form.requestSubmit()" aria-label="Месяц">
+    {% for mo in months %}<option value="{{ mo.isoformat() }}" {{ 'selected' if mo == sel }}>{{ mo.strftime('%m.%Y') }}</option>{% endfor %}</select></form>{% endif %}</div>
+{{ adbar() }}
+{% if not months %}<div class="note">Чарт ещё не сформирован: позиции рассчитываются раз в месяц по прослушиваниям.</div>
+{% else %}
+<div class="mut small mb-2">Самые прослушиваемые треки месяца</div>
+<div class="card-s p-2" data-queue id="ch">{% for r in rows %}{{ track_row(r, r.pos, True) }}{% else %}<div class="mut p-4 text-center">Нет доступных треков для вашего возраста</div>{% endfor %}</div>
+{% endif %}
+{% endblock %}

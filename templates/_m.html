@@ -1,0 +1,91 @@
+{% macro searchbar(q, ph) %}
+<form method="get" class="d-flex gap-2 flex-grow-1" style="max-width:560px"><input name="q" value="{{ q or '' }}" class="form-control" placeholder="{{ ph }}" aria-label="Поиск"><button class="btn btn-ya">Найти</button></form>
+{% endmacro %}
+
+{% macro adbar() %}{% if show_ads() %}<div class="adstrip"><span class="chip y">Реклама</span> Слушайте без рекламы — оформите подписку «Мы.музыка Плюс».</div>{% endif %}{% endmacro %}
+
+{% macro favbtn(kind, id, on) %}{% if fav_ok() %}
+<form method="post" action="{{ url_for('favorite_track_toggle', tid=id) if kind=='track' else url_for('favorite_playlist_toggle', pid=id) }}" class="m-0">
+  <button class="btn-fav {{ 'on' if on }}" title="{{ 'Убрать из избранного' if on else 'В избранное' }}"><i class="bi bi-heart{{ '-fill' if on }}"></i><span class="d-none d-xl-inline"> {{ 'Убрать из избранного' if on else 'В избранное' }}</span></button></form>{% endif %}{% endmacro %}
+
+{% macro cover(url, name, cls='sm') %}
+<div class="cover {{ cls }}"><span>{{ (name or '?')[:1]|upper }}</span>{% if url %}<img src="{{ url }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</div>
+{% endmacro %}
+
+{% macro playattrs(r) %}data-id="{{ r.track_id }}" data-src="{{ r.audio_url }}" data-title="{{ r.title }}" data-artist="{{ r.artist }}{{ ', ' ~ r.feats if r.feats }}" data-cover="{{ r.cover or '' }}"{% endmacro %}
+
+{% macro shelf_head(title, href=None, label='Все') %}
+<div class="shelf-h"><h2>{{ title }}</h2>{% if href %}<a href="{{ href }}">{{ label }} <i class="bi bi-chevron-right"></i></a>{% endif %}</div>
+{% endmacro %}
+
+{% macro acts(t, r) %}{% if r._e or r._d or (t.name == 'track' and is_role(3)) %}
+<div class="acts">
+  {% if t.name == 'track' and is_role(3) %}
+    {% if r.status == 'На модерации' %}
+    <a class="ib text-success" title="Одобрить (решение модерации)" href="{{ url_for('new', table='moderation_decision', track_id=r.track_id, decision='Одобрен') }}"><i class="bi bi-check-lg"></i></a>
+    <a class="ib text-danger" title="Отклонить (нужна причина)" href="{{ url_for('new', table='moderation_decision', track_id=r.track_id, decision='Отклонён') }}"><i class="bi bi-x-lg"></i></a>
+    {% elif r.status == 'Опубликован' %}
+    <a class="ib text-danger" title="Снять с публикации (нужна причина)" href="{{ url_for('new', table='moderation_decision', track_id=r.track_id, decision='Снят') }}"><i class="bi bi-slash-circle"></i></a>
+    {% else %}
+    <a class="ib" title="Вернуть в каталог (решение «Одобрен»)" href="{{ url_for('new', table='moderation_decision', track_id=r.track_id, decision='Одобрен') }}"><i class="bi bi-arrow-counterclockwise"></i></a>
+    {% endif %}
+  {% endif %}
+  {% if r._e %}<a class="ib" href="{{ url_for('edit', table=t.name, pk=r._pk) }}" title="Изменить"><i class="bi bi-pencil"></i></a>{% endif %}
+  {% if r._d and t.name != 'track' %}{% if r._dead and t.soft %}
+  <form method="post" action="{{ url_for('restore', table=t.name, pk=r._pk) }}"><button class="ib" title="Восстановить"><i class="bi bi-arrow-counterclockwise"></i></button></form>
+  {% else %}
+  <form method="post" action="{{ url_for('delete', table=t.name, pk=r._pk) }}" onsubmit="return confirm('{{ 'Деактивировать (мягкое удаление)' if t.soft else 'Удалить' }} запись?')"><button class="ib text-danger" title="{{ 'Деактивировать' if t.soft else 'Удалить' }}"><i class="bi bi-trash"></i></button></form>
+  {% endif %}{% endif %}
+</div>{% endif %}{% endmacro %}
+
+{% macro track_row(r, n, arrows=False) %}
+<div class="trow flt-item {{ 'dead' if r._dead }}">
+  <div class="tn">{{ n }}</div>
+  <button class="btn-ya btn-play btn-sm" {{ 'disabled' if r._dead }} {{ playattrs(r) }}><i class="bi bi-play-fill"></i><span class="d-none d-md-inline"> Слушать</span></button>
+  <a href="{{ url_for('track_detail', tid=r.track_id) }}">{{ cover(r.cover, r.title) }}</a>
+  <div class="tt"><a class="ttl" href="{{ url_for('track_detail', tid=r.track_id) }}">{{ r.title }}</a>
+    <div class="mut small ttl"><a href="{{ url_for('artist_detail', aid=r.main_artist_id) }}">{{ r.artist }}</a>{% if r.feats %}, {{ r.feats }}{% endif %}</div>
+    {% if r.reason and r.status in ('Отклонён', 'Снят') and (is_role(3) or is_role(4) or is_role(5) or my_id() == r.proposed_by) %}<div class="small text-danger ttl">Причина: {{ r.reason }}</div>{% endif %}</div>
+  <div class="tg d-none d-lg-block ttl">{{ r.genre }}</div>
+  {% if arrows and r.pos %}<div class="mv {{ 'up' if r.prev_pos and r.prev_pos > r.pos else 'down' if r.prev_pos and r.prev_pos < r.pos }}" title="Прослушиваний: {{ r.plays }}">
+    {% if not r.prev_pos %}<span class="chip y">NEW</span>{% elif r.prev_pos > r.pos %}▲ {{ r.prev_pos - r.pos }}{% elif r.prev_pos < r.pos %}▼ {{ r.pos - r.prev_pos }}{% else %}＝{% endif %}</div>{% endif %}
+  {% if r.status != 'Опубликован' %}<span class="chip {{ 'r' if r.status in ('Снят','Отклонён') else 'y' }}">{{ r.status }}</span>{% endif %}
+  <span class="age">{{ r.age }}</span>
+  {% if r.status == 'Опубликован' %}{{ favbtn('track', r.track_id, r.fav) }}{% endif %}
+  <div class="dur">{{ r.duration_sec|mmss }}</div>
+  {{ acts(T['track'], r) }}
+</div>
+{% endmacro %}
+
+{% macro track_tile(r, rank=None) %}
+<div class="tile-t {{ 'dead' if r._dead }}">
+  <div class="tcv"><a href="{{ url_for('track_detail', tid=r.track_id) }}">{{ cover(r.cover, r.title, 'sq') }}</a>
+    {% if rank %}<span class="rank">{{ rank }}</span>{% endif %}
+    <button class="btn-ya btn-play pl-ov" title="Слушать" {{ 'disabled' if r._dead }} {{ playattrs(r) }}><i class="bi bi-play-fill"></i></button></div>
+  <a class="ttl" href="{{ url_for('track_detail', tid=r.track_id) }}">{{ r.title }}</a>
+  <div class="mut small ttl">{{ r.artist }}</div>
+</div>
+{% endmacro %}
+
+{% macro bubble(r) %}
+<a class="bubble" href="{{ url_for('artist_detail', aid=r.artist_id) }}">{{ cover(r.cover, r.name, 'round') }}<span class="ttl">{{ r.name }}</span><div class="mut small">Исполнитель</div></a>
+{% endmacro %}
+
+{% macro card(t, r) %}
+<div class="pcard flt-item {{ 'dead' if r._dead }}">
+  {% if t.name == 'playlist' %}
+  <a href="{{ url_for('playlist_detail', pid=r.playlist_id) }}">{{ cover(r.cover, r.title, 'lg') }}<span class="ttl">{{ r.title }}</span></a>
+  <div class="mut small ttl">{{ r.author }} · {{ r.cnt }} трек.</div>
+  <div class="d-flex flex-wrap gap-1 mt-2">
+    <span class="chip">{{ r.kind }}</span>{% if r.album %}<span class="chip y">Альбом{% if r.main_artist %}: {{ r.main_artist }}{% endif %}</span>{% endif %}
+    {% if r.compilation %}<span class="chip y">Сборник</span>{% endif %}{% if r.is_private %}<span class="chip">Приватный</span>{% endif %}{% if r._dead %}<span class="chip r">Заблокирован</span>{% endif %}
+  </div>
+  {% else %}
+  <a href="{{ url_for('artist_detail', aid=r.artist_id) }}">{{ cover(r.cover, r.name, 'round') }}<span class="ttl mt-2">{{ r.name }}</span></a>
+  <div class="mut small ttl">{{ r.short_description or 'Нет описания' }}</div><div class="mut small">{{ r.tracks }} опубл. трек.</div>
+  {% endif %}
+  {% if is_staff() %}{{ acts(t, r) }}{% endif %}
+</div>
+{% endmacro %}
+
+{% macro empty_tracks(q) %}{% if q %}Ничего не найдено по запросу “{{ q }}”{% else %}Нет доступных треков для вашего возраста{% endif %}{% endmacro %}

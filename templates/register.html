@@ -1,0 +1,27 @@
+{% extends 'auth_base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block body %}
+<p class="sub">Создание аккаунта слушателя</p>
+{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ 'danger' if cat=='err' else cat }}">{{ m }}</div>{% endfor %}
+<form method="post" action="{{ url_for('register') }}">
+  <div class="mb-3"><label class="form-label">Никнейм *</label>
+    <input class="form-control" name="nickname" required maxlength="100" value="{{ f.get('nickname','') }}"></div>
+  <div class="mb-3"><label class="form-label">E-mail</label>
+    <input class="form-control" type="email" name="email" maxlength="100" value="{{ f.get('email','') }}"></div>
+  <div class="mb-3"><label class="form-label">Телефон (+79991112233)</label>
+    <input class="form-control" name="phone" pattern="\+[1-9][0-9]{7,14}" title="Международный формат: +79991112233" value="{{ f.get('phone','') }}">
+    <div class="form-text">Нужен телефон или e-mail — хотя бы одно поле.</div></div>
+  <div class="mb-3"><label class="form-label">Дата рождения *</label>
+    <input class="form-control" type="date" name="birth_date" required min="1900-01-01" max="{{ now_date }}" value="{{ f.get('birth_date','') }}"></div>
+  <div class="mb-3"><label class="form-label">Пароль * (от 6 символов)</label>
+    <input class="form-control" type="password" name="password" required minlength="6" autocomplete="new-password"></div>
+  <div class="mb-3"><label class="form-label">Повторите пароль *</label>
+    <input class="form-control" type="password" name="password2" required minlength="6" autocomplete="new-password"></div>
+  <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="pd_consent" value="1" id="pd" required>
+    <label class="form-check-label" for="pd">Согласен на обработку персональных данных *</label></div>
+  <div class="form-check mb-4"><input class="form-check-input" type="checkbox" name="marketing_consent" value="1" id="mk">
+    <label class="form-check-label" for="mk">Согласен на рекламную рассылку</label></div>
+  <button class="btn btn-ya w-100">Зарегистрироваться</button>
+</form>
+<div class="links"><a href="{{ url_for('login') }}">Уже есть аккаунт? Войти</a><a href="{{ url_for('guest') }}">Продолжить как гость</a></div>
+{% endblock %}

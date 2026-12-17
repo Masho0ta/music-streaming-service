@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from '_m.html' import track_row, card %}
+{% block title %}Избранное{% endblock %}
+{% block content %}
+<div class="head"><h1>Избранное</h1></div>
+{% if not me %}<div class="note">Войдите в аккаунт, чтобы пользоваться избранным.</div>
+{% elif not fav_ok() %}<div class="note"><i class="bi bi-lock"></i> Избранное доступно слушателям с активной подпиской.</div>
+{% else %}
+<div class="tabs"><a class="{{ 'on' if tab=='tracks' }}" href="{{ url_for('favorites', tab='tracks') }}">Треки · {{ tracks|length }}</a>
+  <a class="{{ 'on' if tab=='playlists' }}" href="{{ url_for('favorites', tab='playlists') }}">Плейлисты · {{ playlists|length }}</a></div>
+{% if tab == 'tracks' %}
+<div class="card-s p-2" data-queue>{% for r in tracks %}{{ track_row(r, loop.index) }}{% else %}<div class="mut p-4 text-center">Пока нет любимых треков</div>{% endfor %}</div>
+{% else %}
+<div class="grid">{% for r in playlists %}{{ card(T['playlist'], r) }}{% else %}<div class="mut">Пока нет любимых плейлистов</div>{% endfor %}</div>
+{% endif %}{% endif %}
+{% endblock %}

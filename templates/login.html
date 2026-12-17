@@ -1,0 +1,14 @@
+{% extends 'auth_base.html' %}
+{% block title %}Вход{% endblock %}
+{% block body %}
+<p class="sub">Вход в аккаунт</p>
+{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ 'danger' if cat=='err' else cat }}">{{ m }}</div>{% endfor %}
+<form method="post" action="{{ url_for('login') }}">
+  <div class="mb-3"><label class="form-label" for="nickname">Никнейм</label>
+    <input class="form-control" id="nickname" name="nickname" required autofocus autocomplete="username"></div>
+  <div class="mb-4"><label class="form-label" for="password">Пароль</label>
+    <input class="form-control" type="password" id="password" name="password" required autocomplete="current-password"></div>
+  <button class="btn btn-ya w-100">Войти</button>
+</form>
+<div class="links"><a href="{{ url_for('guest') }}">Продолжить как гость</a><a href="{{ url_for('register') }}">Регистрация</a></div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Изменить' if pk else 'Добавить' }} · {{ t.title }}{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ 'Изменить' if pk else ('Предложить трек' if t.name == 'track' else 'Добавить') }}: {{ t.title }}</h1></div>
+{% if t.name == 'track' and not pk %}<div class="note">Новый трек получает статус «На модерации» и появится у слушателей после одобрения модератором.</div>{% endif %}
+{% if frozen %}<div class="note">Трек уже прошёл модерацию, при изменении любого поля он вновь будет отправлен на проверку.</div>{% endif %}
+{% if t.name == 'moderation_decision' %}<div class="note">«Одобрен» публикует трек, «Отклонён» и «Снят» требуют причину. Статус трека изменится автоматически.</div>{% endif %}
+<form method="post" class="card-s p-4" autocomplete="off" enctype="multipart/form-data">
+  <div class="row g-3">
+  {% for c in t.cols if field_mode(t, c, not pk, row) == 'form' %}
+    {% set v = vals.get(c.n) %}
+    <div class="{{ 'col-12' if c.t=='area' else 'col-md-6' }}">
+      <label class="form-label">{{ c.label }}{% if 'r' in c.f and (c.t != 'pass' or not pk) %} <span class="text-warning">*</span>{% endif %}</label>
+      {% if c.t.startswith('fk:') %}
+        <div class="fk-wrap"><select name="{{ c.n }}" class="form-select" data-prev="pv-{{ c.n }}" {{ 'required' if 'r' in c.f }}><option value="">—</option>
+          {% for o in opts[c.n] %}<option value="{{ o.id }}" {% if o.img %}data-img="{{ o.img }}"{% endif %} {{ 'selected' if v is not none and v|string == o.id|string }}>{{ o.lbl }}</option>{% endfor %}</select>
+          <img id="pv-{{ c.n }}" class="fk-prev" alt="" hidden onerror="this.hidden=true"></div>
+      {% elif c.t.startswith('enum:') %}
+        <select name="{{ c.n }}" class="form-select" {{ 'required' if 'r' in c.f }}>
+          {% for o in ENUMS[c.t[5:]] %}<option {{ 'selected' if v == o }}>{{ o }}</option>{% endfor %}</select>
+      {% elif c.t == 'bool' %}
+        <div class="form-check form-switch fs-4"><input type="hidden" name="{{ c.n }}" value="0">
+          <input class="form-check-input" type="checkbox" name="{{ c.n }}" value="1" {{ 'checked' if v in (True, '1', 1) }}></div>
+      {% elif c.t == 'area' %}
+        <textarea name="{{ c.n }}" rows="4" class="form-control" {{ 'required' if 'r' in c.f }}>{{ v or '' }}</textarea>
+      {% else %}
+        <input class="form-control" name="{{ c.n }}" {{ 'required' if 'r' in c.f and not (c.t=='pass' and pk) }}
+          type="{{ {'int':'number','num':'number','date':'date','dt':'datetime-local','pass':'password'}.get(c.t,'text') }}"
+          {% if c.t=='num' %}step="0.01"{% elif c.t=='dt' %}step="1"{% endif %} value="{{ v|dtin if c.t != 'pass' else '' }}">
+      {% endif %}
+    </div>
+  {% endfor %}
+  {% if t.name == 'track' %}
+    <div class="col-12">
+      <label class="form-label">Текст песни</label>
+      <textarea name="lyric_text" rows="6" class="form-control" placeholder="Если текста нет — оставьте пустым">{{ lyric_text or '' }}</textarea>
+    </div>
+
+    <div class="col-12">
+      <hr class="my-1">
+      <label class="form-label">Соисполнители (feat.)</label>
+      <div id="feats-box" class="d-flex flex-column gap-2">
+        {% for fid in (cur_feats or ['']) %}
+          <div class="d-flex gap-2 feat-row">
+            <select name="feat_artist_id" class="form-select">
+              <option value="">— Выберите соисполнителя —</option>
+              {% for a in all_artists %}
+                <option value="{{ a.id }}" {{ 'selected' if fid|string == a.id|string }}>{{ a.lbl }}</option>
+              {% endfor %}
+            </select>
+            <button type="button" class="btn btn-gh" onclick="removeRow(this, '.feat-row')">×</button>
+          </div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn-gh btn-sm mt-2" onclick="addRow('feats-box', '.feat-row')">+ Добавить соисполнителя</button>
+    </div>
+    
+    <div class="col-12">
+      <hr class="my-1">
+      <label class="form-label">Авторы музыки и текста</label>
+      <div id="persons-box" class="d-flex flex-column gap-2">
+        {% for p in (cur_persons or [{}]) %}
+          <div class="d-flex gap-2 person-row">
+            <select name="person_id" class="form-select" style="flex: 2;">
+              <option value="">— Выберите автора —</option>
+              {% for o in all_persons %}
+                <option value="{{ o.id }}" {{ 'selected' if p.person_id|string == o.id|string }}>{{ o.lbl }}</option>
+              {% endfor %}
+            </select>
+            <select name="person_role" class="form-select" style="flex: 1;">
+              {% for r_name in ENUMS['person_role'] %}
+                <option value="{{ r_name }}" {{ 'selected' if p.role == r_name }}>{{ r_name }}</option>
+              {% endfor %}
+            </select>
+            <button type="button" class="btn btn-gh" onclick="removeRow(this, '.person-row')">×</button>
+          </div>
+        {% endfor %}
+      </div>
+      <button type="button" class="btn btn-gh btn-sm mt-2" onclick="addRow('persons-box', '.person-row')">+ Добавить автора</button>
+    </div>
+
+  {% endif %}
+
+  {% if t.name in COVER_TABLES %}
+    <div class="col-12"><hr class="my-1"><label class="form-label mb-2">Обложка</label>
+      <div class="d-flex gap-3 align-items-start flex-wrap">
+        <img id="cv-prev" class="prev-big" alt="" {% if cur_cover %}src="{{ cur_cover }}"{% else %}hidden{% endif %} onerror="this.hidden=true">
+        <div class="flex-grow-1" style="min-width:260px">
+          <div class="mb-2"><span class="mut small">Файл: PNG, JPG, GIF, WEBP, до 2 МБ</span>
+            <input class="form-control" type="file" name="cover_file" data-pv="cv-prev" accept="image/png,image/jpeg,image/gif,image/webp"></div>
+          <div class="mb-2"><span class="mut small">или прямая ссылка на файл (для Википедии — upload.wikimedia.org/…/имя.jpg, не страница /wiki/…)</span>
+            <input class="form-control" type="text" name="cover_url" data-pv="cv-prev" placeholder="https://… или /static/images/файл.jpg"></div>
+          {% if pk and cur_cover %}<div class="form-check"><input class="form-check-input" type="checkbox" name="cover_clear" value="1" id="cc"><label class="form-check-label" for="cc">Убрать обложку</label></div>
+          <div class="mut small mt-1">Если файл и ссылка не указаны, останется текущая обложка.</div>{% endif %}
+        </div></div></div>
+  {% endif %}
+  </div>
+  <div class="mt-4 d-flex gap-2"><button class="btn btn-ya">Сохранить</button>
+    <a class="btn btn-gh" href="{{ url_for('listing', table=t.name) }}">Отмена</a></div>
+</form>
+<script>
+function addRow(boxId, rowClass) {
+  const box = document.getElementById(boxId);
+  const row = box.querySelector(rowClass).cloneNode(true);
+  row.querySelectorAll('select').forEach((s, i) => { if (i === 0) s.value = ''; });
+  box.appendChild(row);
+}
+function removeRow(btn, rowClass) {
+  const row = btn.closest(rowClass);
+  const box = row.parentElement;
+  if (box.querySelectorAll(rowClass).length > 1) {
+    row.remove();
+  } else {
+    row.querySelector('select').value = '';
+  }
+}
+</script>
+{% endblock %}
+

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Представители исполнителей{% endblock %}
+{% block content %}
+<div class="head"><h1>Представители исполнителей</h1></div>
+<p class="mut">Цепочка: редактор создаёт исполнителя → администратор назначает представителя (связь + роль «Представитель исполнителя») → представитель предлагает трек → модератор проверяет.</p>
+<form method="post" class="card-s p-4 mb-4"><div class="row g-3 align-items-end">
+  <div class="col-md-5"><label class="form-label">Пользователь</label><select name="user_id" class="form-select" required><option value="">—</option>
+    {% for u in users %}<option value="{{ u.user_id }}">{{ u.nickname }}</option>{% endfor %}</select></div>
+  <div class="col-md-5"><label class="form-label">Исполнитель</label><select name="artist_id" class="form-select" required><option value="">—</option>
+    {% for a in artists %}<option value="{{ a.artist_id }}">{{ a.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-ya w-100">Назначить</button></div></div></form>
+<div class="card-s"><div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Исполнитель</th><th>Представитель</th><th></th></tr></thead>
+  <tbody>{% for l in links %}<tr><td>{{ l.name }}</td><td>{{ l.nickname }}</td>
+    <td class="text-end"><form method="post" class="m-0" action="{{ url_for('delete', table='artist_representative', pk=l.user_id ~ '~' ~ l.artist_id) }}" onsubmit="return confirm('Убрать связь?')"><button class="ib text-danger" title="Убрать связь"><i class="bi bi-trash"></i></button></form></td></tr>
+  {% else %}<tr><td colspan="3" class="mut text-center p-3">Связей нет</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

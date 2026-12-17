@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_m.html' import track_row, cover, favbtn, acts, adbar %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block content %}
+{{ adbar() }}
+<div class="hero-d">
+  {{ cover(p.cover, p.title, 'xl') }}
+  <div class="meta">
+    <div class="kind">{% if p.album %}Альбом{% elif p.compilation %}Сборник{% else %}Плейлист{% endif %}{% if p._dead %} · <span class="chip r">Заблокирован</span>{% endif %}{% if p.is_private %} · <span class="chip">Приватный</span>{% endif %}</div>
+    <h1 class="mb-2">{{ p.title }}</h1>
+    <p class="mut mb-2" style="max-width:640px">{{ p.description or '' }}</p>
+    <div class="mb-3 mut">{{ p.kind }} · автор {{ p.author }}{% if p.main_artist %} · {{ p.main_artist }}{% endif %} · {{ p.cnt }} трек.</div>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      {% if tracks %}<button class="btn btn-ya btn-playall" data-target="#pl"><i class="bi bi-play-fill"></i> Слушать все</button>{% endif %}
+      {% if not p._dead and not p.is_private and (not me or p.created_by != me.id) %}{{ favbtn('playlist', p.playlist_id, p.fav) }}{% endif %}
+      {% if p._e %}<a class="btn btn-gh" href="{{ url_for('edit', table='playlist', pk=p._pk) }}"><i class="bi bi-image"></i> Загрузить обложку</a>{% endif %}
+      {{ acts(T['playlist'], p) }}
+    </div>
+  </div>
+</div>
+<div class="card-s p-2" id="pl" data-queue>
+  {% for r in tracks %}
+  <div class="d-flex align-items-center">
+    <div class="flex-grow-1">{{ track_row(r, loop.index) }}</div>
+    {% if can_edit_tracks %}<form method="post" action="{{ url_for('remove_from_playlist', pid=p.playlist_id, tid=r.track_id) }}" class="m-0 pe-2"><button class="ib text-danger" title="Убрать из плейлиста"><i class="bi bi-x-lg"></i></button></form>{% endif %}
+  </div>
+  {% else %}<div class="mut p-4 text-center">{% if p.cnt %}Нет доступных треков для вашего возраста{% else %}Плейлист пока пуст{% endif %}</div>{% endfor %}
+</div>
+{% endblock %}
