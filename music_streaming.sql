@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
+\restrict EMWQXCat6g6AdAL3HaekiLa2aMrTK8JeoMck8BfrAvRoWOtuBndfHHf7M2YAu2A
+
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
-
--- Started on 2026-12-17 20:01:41
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -20,25 +20,23 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- TOC entry 5 (class 2615 OID 18828)
--- Name: public; Type: SCHEMA; Schema: -; Owner: -
+-- Name: public; Type: SCHEMA; Schema: -; Owner: postgres
 --
 
 -- *not* creating schema, since initdb creates it
 
 
+ALTER SCHEMA public OWNER TO postgres;
+
 --
--- TOC entry 5372 (class 0 OID 0)
--- Dependencies: 5
--- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: -
+-- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: postgres
 --
 
 COMMENT ON SCHEMA public IS '';
 
 
 --
--- TOC entry 986 (class 1247 OID 19359)
--- Name: moderation_result; Type: TYPE; Schema: public; Owner: -
+-- Name: moderation_result; Type: TYPE; Schema: public; Owner: postgres
 --
 
 CREATE TYPE public.moderation_result AS ENUM (
@@ -48,9 +46,10 @@ CREATE TYPE public.moderation_result AS ENUM (
 );
 
 
+ALTER TYPE public.moderation_result OWNER TO postgres;
+
 --
--- TOC entry 956 (class 1247 OID 19166)
--- Name: person_role; Type: TYPE; Schema: public; Owner: -
+-- Name: person_role; Type: TYPE; Schema: public; Owner: postgres
 --
 
 CREATE TYPE public.person_role AS ENUM (
@@ -59,9 +58,10 @@ CREATE TYPE public.person_role AS ENUM (
 );
 
 
+ALTER TYPE public.person_role OWNER TO postgres;
+
 --
--- TOC entry 965 (class 1247 OID 19208)
--- Name: playlist_kind; Type: TYPE; Schema: public; Owner: -
+-- Name: playlist_kind; Type: TYPE; Schema: public; Owner: postgres
 --
 
 CREATE TYPE public.playlist_kind AS ENUM (
@@ -70,9 +70,10 @@ CREATE TYPE public.playlist_kind AS ENUM (
 );
 
 
+ALTER TYPE public.playlist_kind OWNER TO postgres;
+
 --
--- TOC entry 947 (class 1247 OID 19085)
--- Name: track_status; Type: TYPE; Schema: public; Owner: -
+-- Name: track_status; Type: TYPE; Schema: public; Owner: postgres
 --
 
 CREATE TYPE public.track_status AS ENUM (
@@ -83,9 +84,10 @@ CREATE TYPE public.track_status AS ENUM (
 );
 
 
+ALTER TYPE public.track_status OWNER TO postgres;
+
 --
--- TOC entry 268 (class 1255 OID 19414)
--- Name: check_album_immutable(); Type: FUNCTION; Schema: public; Owner: -
+-- Name: check_album_immutable(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
 CREATE FUNCTION public.check_album_immutable() RETURNS trigger
@@ -106,9 +108,10 @@ END;
 $$;
 
 
+ALTER FUNCTION public.check_album_immutable() OWNER TO postgres;
+
 --
--- TOC entry 269 (class 1255 OID 19416)
--- Name: check_private_or_blocked(); Type: FUNCTION; Schema: public; Owner: -
+-- Name: check_private_or_blocked(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
 CREATE FUNCTION public.check_private_or_blocked() RETURNS trigger
@@ -129,9 +132,10 @@ END;
 $$;
 
 
+ALTER FUNCTION public.check_private_or_blocked() OWNER TO postgres;
+
 --
--- TOC entry 265 (class 1255 OID 19408)
--- Name: check_refund_amount(); Type: FUNCTION; Schema: public; Owner: -
+-- Name: check_refund_amount(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
 CREATE FUNCTION public.check_refund_amount() RETURNS trigger
@@ -157,9 +161,10 @@ END;
 $$;
 
 
+ALTER FUNCTION public.check_refund_amount() OWNER TO postgres;
+
 --
--- TOC entry 266 (class 1255 OID 19410)
--- Name: check_subscription_overlap(); Type: FUNCTION; Schema: public; Owner: -
+-- Name: check_subscription_overlap(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
 CREATE FUNCTION public.check_subscription_overlap() RETURNS trigger
@@ -181,9 +186,10 @@ END;
 $$;
 
 
+ALTER FUNCTION public.check_subscription_overlap() OWNER TO postgres;
+
 --
--- TOC entry 267 (class 1255 OID 19412)
--- Name: check_track_representative(); Type: FUNCTION; Schema: public; Owner: -
+-- Name: check_track_representative(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
 CREATE FUNCTION public.check_track_representative() RETURNS trigger
@@ -203,13 +209,14 @@ END;
 $$;
 
 
+ALTER FUNCTION public.check_track_representative() OWNER TO postgres;
+
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
 --
--- TOC entry 264 (class 1259 OID 19391)
--- Name: action_log; Type: TABLE; Schema: public; Owner: -
+-- Name: action_log; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.action_log (
@@ -222,9 +229,10 @@ CREATE TABLE public.action_log (
 );
 
 
+ALTER TABLE public.action_log OWNER TO postgres;
+
 --
--- TOC entry 263 (class 1259 OID 19390)
--- Name: action_log_log_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: action_log_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.action_log ALTER COLUMN log_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -238,8 +246,7 @@ ALTER TABLE public.action_log ALTER COLUMN log_id ADD GENERATED ALWAYS AS IDENTI
 
 
 --
--- TOC entry 224 (class 1259 OID 18851)
--- Name: age_rating; Type: TABLE; Schema: public; Owner: -
+-- Name: age_rating; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.age_rating (
@@ -250,9 +257,10 @@ CREATE TABLE public.age_rating (
 );
 
 
+ALTER TABLE public.age_rating OWNER TO postgres;
+
 --
--- TOC entry 223 (class 1259 OID 18850)
--- Name: age_rating_age_rating_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: age_rating_age_rating_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.age_rating ALTER COLUMN age_rating_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -266,8 +274,7 @@ ALTER TABLE public.age_rating ALTER COLUMN age_rating_id ADD GENERATED ALWAYS AS
 
 
 --
--- TOC entry 230 (class 1259 OID 18889)
--- Name: app_user; Type: TABLE; Schema: public; Owner: -
+-- Name: app_user; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.app_user (
@@ -287,9 +294,10 @@ CREATE TABLE public.app_user (
 );
 
 
+ALTER TABLE public.app_user OWNER TO postgres;
+
 --
--- TOC entry 229 (class 1259 OID 18888)
--- Name: app_user_user_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: app_user_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.app_user ALTER COLUMN user_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -303,8 +311,7 @@ ALTER TABLE public.app_user ALTER COLUMN user_id ADD GENERATED ALWAYS AS IDENTIT
 
 
 --
--- TOC entry 241 (class 1259 OID 19021)
--- Name: artist; Type: TABLE; Schema: public; Owner: -
+-- Name: artist; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.artist (
@@ -315,9 +322,10 @@ CREATE TABLE public.artist (
 );
 
 
+ALTER TABLE public.artist OWNER TO postgres;
+
 --
--- TOC entry 240 (class 1259 OID 19020)
--- Name: artist_artist_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: artist_artist_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.artist ALTER COLUMN artist_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -331,8 +339,7 @@ ALTER TABLE public.artist ALTER COLUMN artist_id ADD GENERATED ALWAYS AS IDENTIT
 
 
 --
--- TOC entry 242 (class 1259 OID 19039)
--- Name: artist_representative; Type: TABLE; Schema: public; Owner: -
+-- Name: artist_representative; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.artist_representative (
@@ -341,9 +348,10 @@ CREATE TABLE public.artist_representative (
 );
 
 
+ALTER TABLE public.artist_representative OWNER TO postgres;
+
 --
--- TOC entry 244 (class 1259 OID 19057)
--- Name: artist_user_count; Type: TABLE; Schema: public; Owner: -
+-- Name: artist_user_count; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.artist_user_count (
@@ -356,9 +364,10 @@ CREATE TABLE public.artist_user_count (
 );
 
 
+ALTER TABLE public.artist_user_count OWNER TO postgres;
+
 --
--- TOC entry 243 (class 1259 OID 19056)
--- Name: artist_user_count_artist_user_count_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: artist_user_count_artist_user_count_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.artist_user_count ALTER COLUMN artist_user_count_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -372,8 +381,7 @@ ALTER TABLE public.artist_user_count ALTER COLUMN artist_user_count_id ADD GENER
 
 
 --
--- TOC entry 260 (class 1259 OID 19340)
--- Name: chart_entry; Type: TABLE; Schema: public; Owner: -
+-- Name: chart_entry; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.chart_entry (
@@ -386,9 +394,10 @@ CREATE TABLE public.chart_entry (
 );
 
 
+ALTER TABLE public.chart_entry OWNER TO postgres;
+
 --
--- TOC entry 257 (class 1259 OID 19298)
--- Name: favorite_playlist; Type: TABLE; Schema: public; Owner: -
+-- Name: favorite_playlist; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.favorite_playlist (
@@ -398,9 +407,10 @@ CREATE TABLE public.favorite_playlist (
 );
 
 
+ALTER TABLE public.favorite_playlist OWNER TO postgres;
+
 --
--- TOC entry 256 (class 1259 OID 19279)
--- Name: favorite_track; Type: TABLE; Schema: public; Owner: -
+-- Name: favorite_track; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.favorite_track (
@@ -410,9 +420,10 @@ CREATE TABLE public.favorite_track (
 );
 
 
+ALTER TABLE public.favorite_track OWNER TO postgres;
+
 --
--- TOC entry 222 (class 1259 OID 18841)
--- Name: genre; Type: TABLE; Schema: public; Owner: -
+-- Name: genre; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.genre (
@@ -421,9 +432,10 @@ CREATE TABLE public.genre (
 );
 
 
+ALTER TABLE public.genre OWNER TO postgres;
+
 --
--- TOC entry 221 (class 1259 OID 18840)
--- Name: genre_genre_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: genre_genre_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.genre ALTER COLUMN genre_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -437,8 +449,7 @@ ALTER TABLE public.genre ALTER COLUMN genre_id ADD GENERATED ALWAYS AS IDENTITY 
 
 
 --
--- TOC entry 239 (class 1259 OID 19001)
--- Name: image; Type: TABLE; Schema: public; Owner: -
+-- Name: image; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.image (
@@ -450,9 +461,10 @@ CREATE TABLE public.image (
 );
 
 
+ALTER TABLE public.image OWNER TO postgres;
+
 --
--- TOC entry 238 (class 1259 OID 19000)
--- Name: image_image_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: image_image_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.image ALTER COLUMN image_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -466,8 +478,7 @@ ALTER TABLE public.image ALTER COLUMN image_id ADD GENERATED ALWAYS AS IDENTITY 
 
 
 --
--- TOC entry 226 (class 1259 OID 18865)
--- Name: label; Type: TABLE; Schema: public; Owner: -
+-- Name: label; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.label (
@@ -476,9 +487,10 @@ CREATE TABLE public.label (
 );
 
 
+ALTER TABLE public.label OWNER TO postgres;
+
 --
--- TOC entry 225 (class 1259 OID 18864)
--- Name: label_label_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: label_label_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.label ALTER COLUMN label_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -492,8 +504,7 @@ ALTER TABLE public.label ALTER COLUMN label_id ADD GENERATED ALWAYS AS IDENTITY 
 
 
 --
--- TOC entry 259 (class 1259 OID 19318)
--- Name: listening; Type: TABLE; Schema: public; Owner: -
+-- Name: listening; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.listening (
@@ -506,9 +517,10 @@ CREATE TABLE public.listening (
 );
 
 
+ALTER TABLE public.listening OWNER TO postgres;
+
 --
--- TOC entry 258 (class 1259 OID 19317)
--- Name: listening_listening_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: listening_listening_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.listening ALTER COLUMN listening_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -522,8 +534,7 @@ ALTER TABLE public.listening ALTER COLUMN listening_id ADD GENERATED ALWAYS AS I
 
 
 --
--- TOC entry 252 (class 1259 OID 19190)
--- Name: lyric; Type: TABLE; Schema: public; Owner: -
+-- Name: lyric; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.lyric (
@@ -533,9 +544,10 @@ CREATE TABLE public.lyric (
 );
 
 
+ALTER TABLE public.lyric OWNER TO postgres;
+
 --
--- TOC entry 251 (class 1259 OID 19189)
--- Name: lyric_lyric_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: lyric_lyric_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.lyric ALTER COLUMN lyric_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -549,8 +561,7 @@ ALTER TABLE public.lyric ALTER COLUMN lyric_id ADD GENERATED ALWAYS AS IDENTITY 
 
 
 --
--- TOC entry 262 (class 1259 OID 19366)
--- Name: moderation_decision; Type: TABLE; Schema: public; Owner: -
+-- Name: moderation_decision; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.moderation_decision (
@@ -564,9 +575,10 @@ CREATE TABLE public.moderation_decision (
 );
 
 
+ALTER TABLE public.moderation_decision OWNER TO postgres;
+
 --
--- TOC entry 261 (class 1259 OID 19365)
--- Name: moderation_decision_decision_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: moderation_decision_decision_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.moderation_decision ALTER COLUMN decision_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -580,8 +592,7 @@ ALTER TABLE public.moderation_decision ALTER COLUMN decision_id ADD GENERATED AL
 
 
 --
--- TOC entry 235 (class 1259 OID 18955)
--- Name: payment; Type: TABLE; Schema: public; Owner: -
+-- Name: payment; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.payment (
@@ -595,9 +606,10 @@ CREATE TABLE public.payment (
 );
 
 
+ALTER TABLE public.payment OWNER TO postgres;
+
 --
--- TOC entry 234 (class 1259 OID 18954)
--- Name: payment_payment_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: payment_payment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.payment ALTER COLUMN payment_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -611,8 +623,7 @@ ALTER TABLE public.payment ALTER COLUMN payment_id ADD GENERATED ALWAYS AS IDENT
 
 
 --
--- TOC entry 246 (class 1259 OID 19077)
--- Name: person; Type: TABLE; Schema: public; Owner: -
+-- Name: person; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.person (
@@ -621,9 +632,10 @@ CREATE TABLE public.person (
 );
 
 
+ALTER TABLE public.person OWNER TO postgres;
+
 --
--- TOC entry 245 (class 1259 OID 19076)
--- Name: person_person_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: person_person_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.person ALTER COLUMN person_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -637,8 +649,7 @@ ALTER TABLE public.person ALTER COLUMN person_id ADD GENERATED ALWAYS AS IDENTIT
 
 
 --
--- TOC entry 254 (class 1259 OID 19214)
--- Name: playlist; Type: TABLE; Schema: public; Owner: -
+-- Name: playlist; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.playlist (
@@ -663,9 +674,10 @@ CREATE TABLE public.playlist (
 );
 
 
+ALTER TABLE public.playlist OWNER TO postgres;
+
 --
--- TOC entry 253 (class 1259 OID 19213)
--- Name: playlist_playlist_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: playlist_playlist_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.playlist ALTER COLUMN playlist_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -679,8 +691,7 @@ ALTER TABLE public.playlist ALTER COLUMN playlist_id ADD GENERATED ALWAYS AS IDE
 
 
 --
--- TOC entry 255 (class 1259 OID 19256)
--- Name: playlist_track; Type: TABLE; Schema: public; Owner: -
+-- Name: playlist_track; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.playlist_track (
@@ -692,9 +703,10 @@ CREATE TABLE public.playlist_track (
 );
 
 
+ALTER TABLE public.playlist_track OWNER TO postgres;
+
 --
--- TOC entry 237 (class 1259 OID 18982)
--- Name: refund; Type: TABLE; Schema: public; Owner: -
+-- Name: refund; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.refund (
@@ -708,9 +720,10 @@ CREATE TABLE public.refund (
 );
 
 
+ALTER TABLE public.refund OWNER TO postgres;
+
 --
--- TOC entry 236 (class 1259 OID 18981)
--- Name: refund_refund_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: refund_refund_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.refund ALTER COLUMN refund_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -724,8 +737,7 @@ ALTER TABLE public.refund ALTER COLUMN refund_id ADD GENERATED ALWAYS AS IDENTIT
 
 
 --
--- TOC entry 220 (class 1259 OID 18831)
--- Name: role; Type: TABLE; Schema: public; Owner: -
+-- Name: role; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.role (
@@ -734,9 +746,10 @@ CREATE TABLE public.role (
 );
 
 
+ALTER TABLE public.role OWNER TO postgres;
+
 --
--- TOC entry 219 (class 1259 OID 18830)
--- Name: role_role_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: role_role_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.role ALTER COLUMN role_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -750,8 +763,7 @@ ALTER TABLE public.role ALTER COLUMN role_id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
--- TOC entry 233 (class 1259 OID 18932)
--- Name: subscription; Type: TABLE; Schema: public; Owner: -
+-- Name: subscription; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.subscription (
@@ -766,9 +778,10 @@ CREATE TABLE public.subscription (
 );
 
 
+ALTER TABLE public.subscription OWNER TO postgres;
+
 --
--- TOC entry 228 (class 1259 OID 18875)
--- Name: subscription_plan; Type: TABLE; Schema: public; Owner: -
+-- Name: subscription_plan; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.subscription_plan (
@@ -781,9 +794,10 @@ CREATE TABLE public.subscription_plan (
 );
 
 
+ALTER TABLE public.subscription_plan OWNER TO postgres;
+
 --
--- TOC entry 227 (class 1259 OID 18874)
--- Name: subscription_plan_plan_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: subscription_plan_plan_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.subscription_plan ALTER COLUMN plan_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -797,8 +811,7 @@ ALTER TABLE public.subscription_plan ALTER COLUMN plan_id ADD GENERATED ALWAYS A
 
 
 --
--- TOC entry 232 (class 1259 OID 18931)
--- Name: subscription_subscription_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: subscription_subscription_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.subscription ALTER COLUMN subscription_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -812,8 +825,7 @@ ALTER TABLE public.subscription ALTER COLUMN subscription_id ADD GENERATED ALWAY
 
 
 --
--- TOC entry 248 (class 1259 OID 19094)
--- Name: track; Type: TABLE; Schema: public; Owner: -
+-- Name: track; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.track (
@@ -837,9 +849,10 @@ CREATE TABLE public.track (
 );
 
 
+ALTER TABLE public.track OWNER TO postgres;
+
 --
--- TOC entry 249 (class 1259 OID 19146)
--- Name: track_featured_artist; Type: TABLE; Schema: public; Owner: -
+-- Name: track_featured_artist; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.track_featured_artist (
@@ -850,9 +863,10 @@ CREATE TABLE public.track_featured_artist (
 );
 
 
+ALTER TABLE public.track_featured_artist OWNER TO postgres;
+
 --
--- TOC entry 250 (class 1259 OID 19171)
--- Name: track_person; Type: TABLE; Schema: public; Owner: -
+-- Name: track_person; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.track_person (
@@ -862,9 +876,10 @@ CREATE TABLE public.track_person (
 );
 
 
+ALTER TABLE public.track_person OWNER TO postgres;
+
 --
--- TOC entry 247 (class 1259 OID 19093)
--- Name: track_track_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: track_track_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.track ALTER COLUMN track_id ADD GENERATED ALWAYS AS IDENTITY (
@@ -878,8 +893,7 @@ ALTER TABLE public.track ALTER COLUMN track_id ADD GENERATED ALWAYS AS IDENTITY 
 
 
 --
--- TOC entry 231 (class 1259 OID 18914)
--- Name: user_role; Type: TABLE; Schema: public; Owner: -
+-- Name: user_role; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.user_role (
@@ -888,685 +902,661 @@ CREATE TABLE public.user_role (
 );
 
 
---
--- TOC entry 5366 (class 0 OID 19391)
--- Dependencies: 264
--- Data for Name: action_log; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (1, 3, 'Одобрение трека', 'track', 1, '2026-12-03 01:24:25.005225');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (2, 4, 'Создание альбома', 'playlist', 2, '2026-12-03 01:24:25.005225');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (3, 3, 'Одобрение трека', 'track', 6, '2026-12-16 15:57:30.134963');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (4, 4, 'Оформление возврата', 'refund', 3, '2026-12-16 16:00:39.534447');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (5, 3, 'изменение', 'track', 8, '2026-12-16 16:16:00.533057');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (6, 3, 'изменение', 'track', 8, '2026-12-16 16:16:08.315792');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (7, 4, 'изменение', 'track', 8, '2026-12-16 16:16:50.950705');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (8, 4, 'создание', 'image', 3, '2026-12-16 16:21:31.499431');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (9, 4, 'изменение', 'image', 3, '2026-12-16 16:21:42.972206');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (10, 4, 'изменение', 'artist', 2, '2026-12-16 16:22:04.598861');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (11, 4, 'изменение', 'artist', 2, '2026-12-16 16:22:19.356822');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (12, 4, 'изменение', 'image', 3, '2026-12-16 16:23:14.595371');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (13, 4, 'создание', 'image', 4, '2026-12-16 16:24:05.76882');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (14, 4, 'изменение', 'artist', 5, '2026-12-16 16:24:25.927145');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (15, 4, 'изменение', 'app_user', 1, '2026-12-16 16:26:36.578337');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (16, 4, 'создание', 'artist', 7, '2026-12-16 16:43:05.109398');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (17, 3, 'создание', 'moderation_decision', 6, '2026-12-17 17:17:02.643219');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (18, 3, 'решение модерации: Одобрен', 'track', 2, '2026-12-17 17:17:02.643219');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (19, 4, 'создание', 'artist', 8, '2026-12-17 18:12:53.735623');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (20, 4, 'создание', 'artist', 9, '2026-12-17 18:13:57.926562');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (21, 3, 'создание', 'moderation_decision', 7, '2026-12-17 18:28:43.239617');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (22, 3, 'решение модерации: Отклонён', 'track', 10, '2026-12-17 18:28:43.239617');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (23, 4, 'назначение представителя', 'artist', 8, '2026-12-17 18:30:43.740284');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (24, 4, 'назначение представителя', 'artist', 9, '2026-12-17 18:34:41.10946');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (25, 3, 'создание', 'moderation_decision', 8, '2026-12-17 18:41:03.216665');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (26, 3, 'решение модерации: Одобрен', 'track', 11, '2026-12-17 18:41:03.216665');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (27, 4, 'создание', 'subscription', 4, '2026-12-17 18:49:47.34681');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (28, 3, 'создание', 'moderation_decision', 9, '2026-12-17 19:26:49.309686');
-INSERT INTO public.action_log (log_id, user_id, action, object_type, object_id, created_at) OVERRIDING SYSTEM VALUE VALUES (29, 3, 'решение модерации: Одобрен', 'track', 12, '2026-12-17 19:26:49.309686');
-
+ALTER TABLE public.user_role OWNER TO postgres;
 
 --
--- TOC entry 5326 (class 0 OID 18851)
--- Dependencies: 224
--- Data for Name: age_rating; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: action_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.age_rating (age_rating_id, code, min_age) OVERRIDING SYSTEM VALUE VALUES (1, '0+', 0);
-INSERT INTO public.age_rating (age_rating_id, code, min_age) OVERRIDING SYSTEM VALUE VALUES (2, '6+', 6);
-INSERT INTO public.age_rating (age_rating_id, code, min_age) OVERRIDING SYSTEM VALUE VALUES (3, '12+', 12);
-INSERT INTO public.age_rating (age_rating_id, code, min_age) OVERRIDING SYSTEM VALUE VALUES (4, '16+', 16);
-INSERT INTO public.age_rating (age_rating_id, code, min_age) OVERRIDING SYSTEM VALUE VALUES (5, '18+', 18);
+COPY public.action_log (log_id, user_id, action, object_type, object_id, created_at) FROM stdin;
+1	3	Одобрение трека	track	1	2026-12-03 01:24:25.005225
+2	4	Создание альбома	playlist	2	2026-12-03 01:24:25.005225
+3	3	Одобрение трека	track	6	2026-12-16 15:57:30.134963
+4	4	Оформление возврата	refund	3	2026-12-16 16:00:39.534447
+5	3	изменение	track	8	2026-12-16 16:16:00.533057
+6	3	изменение	track	8	2026-12-16 16:16:08.315792
+7	4	изменение	track	8	2026-12-16 16:16:50.950705
+8	4	создание	image	3	2026-12-16 16:21:31.499431
+9	4	изменение	image	3	2026-12-16 16:21:42.972206
+10	4	изменение	artist	2	2026-12-16 16:22:04.598861
+11	4	изменение	artist	2	2026-12-16 16:22:19.356822
+12	4	изменение	image	3	2026-12-16 16:23:14.595371
+13	4	создание	image	4	2026-12-16 16:24:05.76882
+14	4	изменение	artist	5	2026-12-16 16:24:25.927145
+15	4	изменение	app_user	1	2026-12-16 16:26:36.578337
+16	4	создание	artist	7	2026-12-16 16:43:05.109398
+17	3	создание	moderation_decision	6	2026-12-17 17:17:02.643219
+18	3	решение модерации: Одобрен	track	2	2026-12-17 17:17:02.643219
+19	4	создание	artist	8	2026-12-17 18:12:53.735623
+20	4	создание	artist	9	2026-12-17 18:13:57.926562
+21	3	создание	moderation_decision	7	2026-12-17 18:28:43.239617
+22	3	решение модерации: Отклонён	track	10	2026-12-17 18:28:43.239617
+23	4	назначение представителя	artist	8	2026-12-17 18:30:43.740284
+24	4	назначение представителя	artist	9	2026-12-17 18:34:41.10946
+25	3	создание	moderation_decision	8	2026-12-17 18:41:03.216665
+26	3	решение модерации: Одобрен	track	11	2026-12-17 18:41:03.216665
+27	4	создание	subscription	4	2026-12-17 18:49:47.34681
+28	3	создание	moderation_decision	9	2026-12-17 19:26:49.309686
+29	3	решение модерации: Одобрен	track	12	2026-12-17 19:26:49.309686
+30	4	удаление	genre	11	2026-12-17 21:22:56.006356
+31	4	изменение	playlist	2	2026-12-17 22:37:18.59906
+32	4	изменение	playlist	2	2026-12-17 22:37:25.645392
+33	4	создание	playlist	10	2026-12-17 22:44:43.788966
+34	4	деактивация	app_user	1	2026-12-17 22:52:40.022373
+35	4	восстановление	app_user	1	2026-12-17 22:52:44.805324
+36	4	деактивация	app_user	1	2026-12-17 23:05:06.446971
+37	4	восстановление	app_user	1	2026-12-17 23:05:11.888886
+\.
 
 
 --
--- TOC entry 5332 (class 0 OID 18889)
--- Dependencies: 230
--- Data for Name: app_user; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: age_rating; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (2, '+79992223344', 'mia@jackrabbit.ru', 'royale_with_cheese', 'mia_wallace', '1995-07-19', false, true, '2026-12-03 00:37:35.328071', '2026-01-11 11:30:00');
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (3, NULL, 'kd6_37@lapd.ru', 'baseline_test', 'officer_k', '1991-02-25', false, true, '2026-12-03 00:37:35.328071', '2026-01-05 09:00:00');
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (4, '+79994445566', 'bateman@pierce.ru', 'dorsia_830', 'patrick_bateman', '1994-11-08', true, true, '2026-12-03 00:37:35.328071', '2026-01-06 14:15:00');
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (6, NULL, 'jonny_silverhand@gmail.com', 'pbkdf2:sha256:1000000$CWT9vQm6gUsSiI8R$ff5bd3d1e716b090da3b98b9fb339ef1759254d57e633576aba2f5407b288ad0', 'JonnySilverhand', '2001-01-01', false, true, '2026-12-16 16:07:54.20054', '2026-12-16 16:07:54.20054');
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (1, '+79991112233', 'soap@paperstreet.ru', 'project_mayhem', 'tylerderden', '1999-01-12', true, true, '2026-12-03 00:37:35.328071', '2026-01-10 10:00:00');
-INSERT INTO public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) OVERRIDING SYSTEM VALUE VALUES (7, NULL, 'benan@gmail.com', 'pbkdf2:sha256:1000000$JJFCvmvQJtEBQ2dk$3936de55e207ef8b3cf0ecdc713f9dad8ed3b38e09018ad1c4764869e879d2d3', 'benan', '2007-07-09', true, true, '2026-12-17 18:47:05.998112', '2026-12-17 18:47:05.998112');
-
-
---
--- TOC entry 5343 (class 0 OID 19021)
--- Dependencies: 241
--- Data for Name: artist; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (1, 'Crystal Castles', 'Канадская электронная группа из Торонто', 1);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (3, 'BONES', 'Американский андеграунд-рэпер, основатель TeamSESH', NULL);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (4, 'Black Sabbath', 'Британская рок-группа, основатели хэви-метала', NULL);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (6, 'Слава КПСС', 'Российский хип-хоп исполнитель и баттл-рэпер', NULL);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (2, 'Radiohead', 'Британская рок-группа из Оксфордшира', 3);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (5, 'David Bowie', 'Британский рок-музыкант и автор песен', 4);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (7, 'Yung Lean', 'Шведский рэп-исполнитель. Стал популярным благодаря YouTube.', NULL);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (8, 'Molchat Doma', 'Белорусская постпанк-группа из Минска, сочетающая в своём творчестве синти-поп и нью-вейв.', 6);
-INSERT INTO public.artist (artist_id, name, short_description, image_id) OVERRIDING SYSTEM VALUE VALUES (9, 'Ploho', 'Новосибирская постпанк-группа, основанная в 2013 году. Считается представителем «новой русской волны» 2010-х. С 2016 года у группы появился сайд-проект Bitcevsky Park, играющий «холодный» и более мрачный пост-панк.', 7);
+COPY public.age_rating (age_rating_id, code, min_age) FROM stdin;
+1	0+	0
+2	6+	6
+3	12+	12
+4	16+	16
+5	18+	18
+\.
 
 
 --
--- TOC entry 5344 (class 0 OID 19039)
--- Dependencies: 242
--- Data for Name: artist_representative; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: app_user; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 1);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 2);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 3);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 4);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 5);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 6);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 1);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 3);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 4);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 6);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 2);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 5);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (4, 7);
-INSERT INTO public.artist_representative (user_id, artist_id) VALUES (2, 9);
+COPY public.app_user (user_id, phone, email, password, nickname, birth_date, marketing_consent, is_active, created_at, pd_consent_at) FROM stdin;
+2	+79992223344	mia@jackrabbit.ru	pbkdf2:sha256:1000000$6MhCegSkCiCp2cVH$e20547fbbd45a3b1a920dcc3b28e2497d3e6a985159ebd4370ce7987f1f5f2e5	mia_wallace	1995-07-19	f	t	2026-12-03 00:37:35.328071	2026-01-11 11:30:00
+3	\N	kd6_37@lapd.ru	pbkdf2:sha256:1000000$oZju43m3RjqeCSKz$6dc675a175f7bf9bace08cc62d928e4771623281364d4fbed7749bfc5610945c	officer_k	1991-02-25	f	t	2026-12-03 00:37:35.328071	2026-01-05 09:00:00
+4	+79994445566	bateman@pierce.ru	pbkdf2:sha256:1000000$RJYgLxJvEPsffzwH$1e696f793922c3595897af15c4b01329dd0902929dc9833c4505e9777c1bcc4b	patrick_bateman	1994-11-08	t	t	2026-12-03 00:37:35.328071	2026-01-06 14:15:00
+1	+79991112233	soap@paperstreet.ru	pbkdf2:sha256:1000000$VvaEeCRxMRJdv6Kh$6f1f9e0b6600dc5df007bfba0c8d2531112c01082ad710ac507d9d5e07835fba	tylerderden	1999-01-12	t	t	2026-12-03 00:37:35.328071	2026-01-10 10:00:00
+7	\N	benan@gmail.com	pbkdf2:sha256:1000000$zedNTHxnZh2Eap0h$07da48651e9f687903d018b88b28e985ac9ada8afe6c63df733fe21b3191e849	benan	2007-07-09	t	t	2026-12-17 18:47:05.998112	2026-12-17 18:47:05.998112
+6	\N	jonny_silverhand@gmail.com	pbkdf2:sha256:1000000$OimFQ9qtzjjDz5eZ$0cb3a7fe96b3b63263a1d299069e251a01f45f42556dd5e4efa1c1085c992719	JonnySilverhand	2001-01-01	f	t	2026-12-16 16:07:54.20054	2026-12-16 16:07:54.20054
+\.
 
 
 --
--- TOC entry 5346 (class 0 OID 19057)
--- Dependencies: 244
--- Data for Name: artist_user_count; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: artist; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.artist_user_count (artist_user_count_id, artist_id, period_month, users_count, created_at) OVERRIDING SYSTEM VALUE VALUES (2, 2, '2026-01-01', 720, '2026-12-03 01:22:45.258692');
-INSERT INTO public.artist_user_count (artist_user_count_id, artist_id, period_month, users_count, created_at) OVERRIDING SYSTEM VALUE VALUES (1, 1, '2026-01-01', 900, '2026-12-03 01:22:45.258692');
-
-
---
--- TOC entry 5362 (class 0 OID 19340)
--- Dependencies: 260
--- Data for Name: chart_entry; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.chart_entry (period_month, track_id, "position", plays_count) VALUES ('2026-01-01', 1, 1, 1600);
-INSERT INTO public.chart_entry (period_month, track_id, "position", plays_count) VALUES ('2026-01-01', 2, 2, 1250);
+COPY public.artist (artist_id, name, short_description, image_id) FROM stdin;
+1	Crystal Castles	Канадская электронная группа из Торонто	1
+3	BONES	Американский андеграунд-рэпер, основатель TeamSESH	\N
+4	Black Sabbath	Британская рок-группа, основатели хэви-метала	\N
+6	Слава КПСС	Российский хип-хоп исполнитель и баттл-рэпер	\N
+2	Radiohead	Британская рок-группа из Оксфордшира	3
+5	David Bowie	Британский рок-музыкант и автор песен	4
+7	Yung Lean	Шведский рэп-исполнитель. Стал популярным благодаря YouTube.	\N
+8	Molchat Doma	Белорусская постпанк-группа из Минска, сочетающая в своём творчестве синти-поп и нью-вейв.	6
+9	Ploho	Новосибирская постпанк-группа, основанная в 2013 году. Считается представителем «новой русской волны» 2010-х. С 2016 года у группы появился сайд-проект Bitcevsky Park, играющий «холодный» и более мрачный пост-панк.	7
+\.
 
 
 --
--- TOC entry 5359 (class 0 OID 19298)
--- Dependencies: 257
--- Data for Name: favorite_playlist; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: artist_representative; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.favorite_playlist (user_id, playlist_id, added_at) VALUES (1, 2, '2026-12-03 01:21:06.0429');
-INSERT INTO public.favorite_playlist (user_id, playlist_id, added_at) VALUES (1, 1, '2026-12-17 15:02:13.587401');
-INSERT INTO public.favorite_playlist (user_id, playlist_id, added_at) VALUES (7, 1, '2026-12-17 18:50:16.560989');
-
-
---
--- TOC entry 5358 (class 0 OID 19279)
--- Dependencies: 256
--- Data for Name: favorite_track; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.favorite_track (user_id, track_id, added_at) VALUES (1, 2, '2026-12-03 01:20:40.767912');
-INSERT INTO public.favorite_track (user_id, track_id, added_at) VALUES (1, 7, '2026-12-16 15:55:33.81299');
-INSERT INTO public.favorite_track (user_id, track_id, added_at) VALUES (1, 4, '2026-12-17 15:44:48.637793');
-INSERT INTO public.favorite_track (user_id, track_id, added_at) VALUES (1, 11, '2026-12-17 18:41:59.340178');
-INSERT INTO public.favorite_track (user_id, track_id, added_at) VALUES (7, 9, '2026-12-17 18:50:49.713467');
+COPY public.artist_representative (user_id, artist_id) FROM stdin;
+2	1
+2	2
+2	3
+2	4
+2	5
+2	6
+4	1
+4	3
+4	4
+4	6
+4	2
+4	5
+4	7
+2	9
+\.
 
 
 --
--- TOC entry 5324 (class 0 OID 18841)
--- Dependencies: 222
--- Data for Name: genre; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: artist_user_count; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (1, 'Синти-поп');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (2, 'Клауд-рэп');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (3, 'Альтернативный рок');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (4, 'Техно');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (5, 'Дип-соул');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (6, 'Блюз-рок');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (7, 'Гранж');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (8, 'Поп-рок');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (9, 'Латиноамериканский фолк');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (10, 'Панк-рок');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (11, 'R&B');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (12, 'Синти-рок');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (13, 'Хип-хоп');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (14, 'Шугейз');
-INSERT INTO public.genre (genre_id, name) OVERRIDING SYSTEM VALUE VALUES (15, 'Постпанк');
+COPY public.artist_user_count (artist_user_count_id, artist_id, period_month, users_count, created_at) FROM stdin;
+2	2	2026-01-01	720	2026-12-03 01:22:45.258692
+1	1	2026-01-01	900	2026-12-03 01:22:45.258692
+\.
 
 
 --
--- TOC entry 5341 (class 0 OID 19001)
--- Dependencies: 239
--- Data for Name: image; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: chart_entry; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (1, 'https://placehold.co', 2, '2026-12-03 00:55:53.138918');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (2, 'https://placehold.co/300x300', 1, '2026-12-16 15:56:05.326426');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (3, 'https://thumb.wikimedia.org/wikipedia/ru/thumb/6/6c/Radiohead.bends.jpg/330px-Radiohead.bends.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail', 4, '2026-12-16 16:21:31.499431');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (4, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgkawC39-R7aoNUya3kBCxZZ3KEFPB8Jwqac3pdiZIVg&s=10', 4, '2026-12-16 16:24:05.76882');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (5, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkmXp1DUkNKXzwkjsmlGip38dVxZevW-4hd0t7mbRCGItvWWI3qHfNbvY&s=10', 1, '2026-12-17 01:57:51.160233');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (6, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT19qKmy4Wy1m6ZMMPpGkxlUrg7Hx0mA0QWPRVH4NOPRnQvBA46vnTDxPVV&s=10', 4, '2026-12-17 18:12:53.735623');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (7, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSk-E2yubLdzlJnkRb97hktSa1Nc3TuhstLhgEQXp_oCPXaIHvmVPJHus&s=10', 4, '2026-12-17 18:13:57.926562');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (8, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl7t2YpHBHAso00uFvkzDqJ--I4rUTdPu13OfoBQQRx2F9WtuALGmTeA&s=10', 2, '2026-12-17 18:40:13.073313');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (9, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSD7hFeQat6GuPzz1hv4z6lMG32lhmW9VOjm4gWyg7Kf1lQtU0wc-A05o&s=10', 2, '2026-12-17 19:18:26.349533');
-INSERT INTO public.image (image_id, url, uploaded_by, created_at) OVERRIDING SYSTEM VALUE VALUES (10, 'https://iamlp.ru/upload/iblock/ab4/g48qjfg10k9a1eqossb76qbe2dwygq9q/radiohead_in_rainbows_vinyl_iamlp_1.webp', 2, '2026-12-17 19:22:59.283309');
+COPY public.chart_entry (period_month, track_id, "position", plays_count) FROM stdin;
+2026-01-01	1	1	1600
+2026-01-01	2	2	1250
+\.
 
 
 --
--- TOC entry 5328 (class 0 OID 18865)
--- Dependencies: 226
--- Data for Name: label; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: favorite_playlist; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (1, 'Polydor / Fiction');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (2, 'G59 Records');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (3, 'Parlophone / EMI');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (4, 'Junior Boy''s Own');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (5, 'Music City');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (6, 'TeamSESH');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (7, 'East West');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (8, 'A&M');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (9, 'RCA');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (10, 'Gaumont Television US / Lakeshore');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (11, 'Ренессанс / Антихайп');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (12, 'Downtown / Warner');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (13, 'Chrysalis');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (14, 'The Fence');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (15, 'Creation Records');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (16, 'ГрОб Records / Выргород');
-INSERT INTO public.label (label_id, name) OVERRIDING SYSTEM VALUE VALUES (17, 'Свет и Тени');
+COPY public.favorite_playlist (user_id, playlist_id, added_at) FROM stdin;
+1	2	2026-12-03 01:21:06.0429
+1	1	2026-12-17 15:02:13.587401
+7	1	2026-12-17 18:50:16.560989
+\.
 
 
 --
--- TOC entry 5361 (class 0 OID 19318)
--- Dependencies: 259
--- Data for Name: listening; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: favorite_track; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, '2026-01-20 18:00:00', 228);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (2, 1, 2, '2026-01-20 18:05:00', 238);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (3, 2, 3, '2026-01-21 09:15:00', 139);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (4, 1, 1, '2026-01-20 18:00:00', 228);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (5, 1, 2, '2026-01-20 18:05:00', 238);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (6, 2, 3, '2026-01-21 09:15:00', 139);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (7, 1, 5, '2026-12-16 02:01:01.423484', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (9, 1, 1, '2026-12-16 02:01:25.463266', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (8, 1, 5, '2026-12-16 02:01:07.627495', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (10, 1, 1, '2026-12-16 14:54:25.973949', 180);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (11, 2, 7, '2026-12-16 13:57:12.259686', 200);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (12, 6, 2, '2026-12-16 16:08:06.593478', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (13, 2, 1, '2026-12-16 16:31:18.709349', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (14, 2, 2, '2026-12-16 16:32:05.258215', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (15, 2, 1, '2026-12-16 16:32:06.39548', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (16, 2, 3, '2026-12-16 16:32:07.347224', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (17, 2, 4, '2026-12-16 16:32:08.118545', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (18, 2, 5, '2026-12-16 16:32:09.071094', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (19, 2, 6, '2026-12-16 16:32:09.999662', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (20, 2, 7, '2026-12-16 16:32:13.515165', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (21, 1, 9, '2026-12-17 01:37:13.791041', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (22, 1, 9, '2026-12-17 15:01:44.701524', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (23, 1, 1, '2026-12-17 16:22:49.802922', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (24, 1, 1, '2026-12-17 16:23:34.315939', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (25, 1, 2, '2026-12-17 16:23:36.913617', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (26, 2, 9, '2026-12-17 16:27:18.626957', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (27, 2, 3, '2026-12-17 16:27:33.656057', 0);
-INSERT INTO public.listening (listening_id, user_id, track_id, started_at, seconds_played) OVERRIDING SYSTEM VALUE VALUES (28, 1, 11, '2026-12-17 18:41:34.216208', 0);
+COPY public.favorite_track (user_id, track_id, added_at) FROM stdin;
+1	2	2026-12-03 01:20:40.767912
+1	7	2026-12-16 15:55:33.81299
+1	4	2026-12-17 15:44:48.637793
+1	11	2026-12-17 18:41:59.340178
+7	9	2026-12-17 18:50:49.713467
+\.
 
 
 --
--- TOC entry 5354 (class 0 OID 19190)
--- Dependencies: 252
--- Data for Name: lyric; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: genre; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.lyric (lyric_id, track_id, text) OVERRIDING SYSTEM VALUE VALUES (6, 4, 'We sail through endless skies, stars shine like eyes...');
-INSERT INTO public.lyric (lyric_id, track_id, text) OVERRIDING SYSTEM VALUE VALUES (4, 1, 'It''s hard to say, it''s hard to say...');
-INSERT INTO public.lyric (lyric_id, track_id, text) OVERRIDING SYSTEM VALUE VALUES (5, 2, 'When you were here before, couldn''t look you in the eye....');
-INSERT INTO public.lyric (lyric_id, track_id, text) OVERRIDING SYSTEM VALUE VALUES (10, 11, 'Прохладная осень, лёгкий шелест дубин
-Стучат молоточки по клавишам спин
-Эта песня простая, её ноты просты...');
-
-
---
--- TOC entry 5364 (class 0 OID 19366)
--- Dependencies: 262
--- Data for Name: moderation_decision; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (1, 1, 3, 'Одобрен', NULL, '2026-12-03 01:23:26.597583');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (2, 2, 3, 'Одобрен', NULL, '2026-12-03 01:23:26.597583');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (3, 1, 3, 'Одобрен', NULL, '2026-12-03 01:23:30.343212');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (4, 2, 3, 'Одобрен', NULL, '2026-12-03 01:23:30.343212');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (5, 6, 3, 'Одобрен', NULL, '2026-12-16 15:56:43.612138');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (6, 2, 3, 'Одобрен', NULL, '2026-12-17 17:17:02.643219');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (7, 10, 3, 'Отклонён', 'Не может быть такого трека', '2026-12-17 18:28:43.239617');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (8, 11, 3, 'Одобрен', NULL, '2026-12-17 18:41:03.216665');
-INSERT INTO public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) OVERRIDING SYSTEM VALUE VALUES (9, 12, 3, 'Одобрен', NULL, '2026-12-17 19:26:49.309686');
+COPY public.genre (genre_id, name) FROM stdin;
+1	Синти-поп
+2	Клауд-рэп
+3	Альтернативный рок
+4	Техно
+5	Дип-соул
+6	Блюз-рок
+7	Гранж
+8	Поп-рок
+9	Латиноамериканский фолк
+10	Панк-рок
+12	Синти-рок
+13	Хип-хоп
+14	Шугейз
+15	Постпанк
+\.
 
 
 --
--- TOC entry 5337 (class 0 OID 18955)
--- Dependencies: 235
--- Data for Name: payment; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: image; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.payment (payment_id, user_id, subscription_id, amount, paid_at, external_id) OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, 299.00, '2026-01-10 10:04:55', 'pay_001');
-INSERT INTO public.payment (payment_id, user_id, subscription_id, amount, paid_at, external_id) OVERRIDING SYSTEM VALUE VALUES (2, 2, 2, 199.00, '2026-01-12 11:59:50', 'pay_002');
-
-
---
--- TOC entry 5348 (class 0 OID 19077)
--- Dependencies: 246
--- Data for Name: person; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (1, 'Ethan Kath');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (2, 'Alice Glass');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (3, 'Scott Arceneaux Jr.');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (4, 'Aristos Petrou');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (5, 'Thom Yorke');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (6, 'Jonny Greenwood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (7, 'Colin Greenwood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (8, 'Ed O''Brien');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (9, 'Philip Selway');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (10, 'Albert Hammond');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (11, 'Mike Hazlewood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (12, 'Rick Smith');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (13, 'Karl Hyde');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (14, 'Darren Emerson');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (15, 'William Pulliam');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (16, 'Al Tanner');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (17, 'Eric Dingus');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (18, 'Elmo Kennedy O''Connor');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (19, 'Tony Iommi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (20, 'Geezer Butler');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (21, 'Bill Ward');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (22, 'Ozzy Osbourne');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (23, 'Chris Cornell');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (24, 'David Bowie');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (25, 'Rodrigo Amarante');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (26, 'Вячеслав Карелин');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (27, 'Brian Burton');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (28, 'Gian Franco Reverberi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (29, 'Gian Piero Reverberi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (30, 'Thomas Callaway');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (31, 'Billy Idol');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (32, 'Steve Stevens');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (33, 'RXLLIN');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (34, 'Neil Halstead');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (35, 'Роман Неумоев');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (36, 'Андрей Дегтярёв');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (37, 'Ethan Kath');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (38, 'Alice Glass');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (39, 'Scott Arceneaux Jr.');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (40, 'Aristos Petrou');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (41, 'Thom Yorke');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (42, 'Jonny Greenwood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (43, 'Colin Greenwood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (44, 'Ed O''Brien');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (45, 'Philip Selway');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (46, 'Albert Hammond');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (47, 'Mike Hazlewood');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (48, 'Rick Smith');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (49, 'Karl Hyde');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (50, 'Darren Emerson');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (51, 'William Pulliam');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (52, 'Al Tanner');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (53, 'Eric Dingus');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (54, 'Elmo Kennedy O''Connor');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (55, 'Tony Iommi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (56, 'Geezer Butler');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (57, 'Bill Ward');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (58, 'Ozzy Osbourne');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (59, 'Chris Cornell');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (60, 'David Bowie');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (61, 'Rodrigo Amarante');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (62, 'Вячеслав Карелин');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (63, 'Brian Burton');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (64, 'Gian Franco Reverberi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (65, 'Gian Piero Reverberi');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (66, 'Thomas Callaway');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (67, 'Billy Idol');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (68, 'Steve Stevens');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (69, 'RXLLIN');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (70, 'Neil Halstead');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (71, 'Роман Неумоев');
-INSERT INTO public.person (person_id, name) OVERRIDING SYSTEM VALUE VALUES (72, 'Андрей Дегтярёв');
+COPY public.image (image_id, url, uploaded_by, created_at) FROM stdin;
+1	https://placehold.co	2	2026-12-03 00:55:53.138918
+2	https://placehold.co/300x300	1	2026-12-16 15:56:05.326426
+3	https://thumb.wikimedia.org/wikipedia/ru/thumb/6/6c/Radiohead.bends.jpg/330px-Radiohead.bends.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail	4	2026-12-16 16:21:31.499431
+4	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgkawC39-R7aoNUya3kBCxZZ3KEFPB8Jwqac3pdiZIVg&s=10	4	2026-12-16 16:24:05.76882
+5	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkmXp1DUkNKXzwkjsmlGip38dVxZevW-4hd0t7mbRCGItvWWI3qHfNbvY&s=10	1	2026-12-17 01:57:51.160233
+6	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT19qKmy4Wy1m6ZMMPpGkxlUrg7Hx0mA0QWPRVH4NOPRnQvBA46vnTDxPVV&s=10	4	2026-12-17 18:12:53.735623
+7	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSk-E2yubLdzlJnkRb97hktSa1Nc3TuhstLhgEQXp_oCPXaIHvmVPJHus&s=10	4	2026-12-17 18:13:57.926562
+8	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl7t2YpHBHAso00uFvkzDqJ--I4rUTdPu13OfoBQQRx2F9WtuALGmTeA&s=10	2	2026-12-17 18:40:13.073313
+9	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSD7hFeQat6GuPzz1hv4z6lMG32lhmW9VOjm4gWyg7Kf1lQtU0wc-A05o&s=10	2	2026-12-17 19:18:26.349533
+10	https://iamlp.ru/upload/iblock/ab4/g48qjfg10k9a1eqossb76qbe2dwygq9q/radiohead_in_rainbows_vinyl_iamlp_1.webp	2	2026-12-17 19:22:59.283309
+\.
 
 
 --
--- TOC entry 5356 (class 0 OID 19214)
--- Dependencies: 254
--- Data for Name: playlist; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: label; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.playlist (playlist_id, title, image_id, description, kind, created_by, is_blocked, is_private, album, compilation, main_artist_id, release_date, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES (2, 'Pablo Honey', NULL, 'Студийный альбом Radiohead', 'Редакционный', 4, false, false, true, false, 2, '1993-02-22', '2026-12-03 01:19:43.631166', '2026-12-03 01:19:43.631166');
-INSERT INTO public.playlist (playlist_id, title, image_id, description, kind, created_by, is_blocked, is_private, album, compilation, main_artist_id, release_date, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES (3, 'for making soap', NULL, NULL, 'Пользовательский', 1, true, false, false, false, NULL, NULL, '2026-12-16 16:10:42.342639', '2026-12-17 01:50:14.33112');
-INSERT INTO public.playlist (playlist_id, title, image_id, description, kind, created_by, is_blocked, is_private, album, compilation, main_artist_id, release_date, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES (1, 'Для мыловарения', 5, 'Пока топится жир', 'Пользовательский', 1, false, false, false, false, NULL, NULL, '2026-12-03 01:19:43.631166', '2026-12-17 02:00:20.397011');
-INSERT INTO public.playlist (playlist_id, title, image_id, description, kind, created_by, is_blocked, is_private, album, compilation, main_artist_id, release_date, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES (4, 'а', NULL, NULL, 'Пользовательский', 1, true, false, false, false, NULL, NULL, '2026-12-17 15:59:36.805389', '2026-12-17 15:59:36.805389');
-
-
---
--- TOC entry 5357 (class 0 OID 19256)
--- Dependencies: 255
--- Data for Name: playlist_track; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.playlist_track (playlist_id, track_id, "position", added_at) VALUES (1, 1, 1, '2026-12-03 01:20:03.353957');
-INSERT INTO public.playlist_track (playlist_id, track_id, "position", added_at) VALUES (1, 3, 2, '2026-12-03 01:20:03.353957');
-INSERT INTO public.playlist_track (playlist_id, track_id, "position", added_at) VALUES (2, 2, 1, '2026-12-03 01:20:03.353957');
-INSERT INTO public.playlist_track (playlist_id, track_id, "position", added_at) VALUES (1, 7, 3, '2026-12-16 15:55:19.85293');
-
-
---
--- TOC entry 5339 (class 0 OID 18982)
--- Dependencies: 237
--- Data for Name: refund; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.refund (refund_id, payment_id, amount, reason, refunded_at, external_id) OVERRIDING SYSTEM VALUE VALUES (1, 2, 50.00, 'Частичный возврат при отмене', '2026-01-20 15:05:00', 'ref_001');
-INSERT INTO public.refund (refund_id, payment_id, amount, reason, refunded_at, external_id) OVERRIDING SYSTEM VALUE VALUES (3, 2, 149.00, 'Полный возврат по обращению слушателя', '2026-12-16 16:00:09.881219', 'ref_full_002');
+COPY public.label (label_id, name) FROM stdin;
+1	Polydor / Fiction
+2	G59 Records
+3	Parlophone / EMI
+4	Junior Boy's Own
+5	Music City
+6	TeamSESH
+7	East West
+8	A&M
+9	RCA
+10	Gaumont Television US / Lakeshore
+11	Ренессанс / Антихайп
+12	Downtown / Warner
+13	Chrysalis
+14	The Fence
+15	Creation Records
+16	ГрОб Records / Выргород
+17	Свет и Тени
+\.
 
 
 --
--- TOC entry 5322 (class 0 OID 18831)
--- Dependencies: 220
--- Data for Name: role; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: listening; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.role (role_id, name) OVERRIDING SYSTEM VALUE VALUES (1, 'Слушатель');
-INSERT INTO public.role (role_id, name) OVERRIDING SYSTEM VALUE VALUES (2, 'Представитель исполнителя');
-INSERT INTO public.role (role_id, name) OVERRIDING SYSTEM VALUE VALUES (3, 'Модератор');
-INSERT INTO public.role (role_id, name) OVERRIDING SYSTEM VALUE VALUES (4, 'Редактор');
-INSERT INTO public.role (role_id, name) OVERRIDING SYSTEM VALUE VALUES (5, 'Администратор');
-
-
---
--- TOC entry 5335 (class 0 OID 18932)
--- Dependencies: 233
--- Data for Name: subscription; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.subscription (subscription_id, user_id, plan_id, started_at, expires_at, cancelled_at) OVERRIDING SYSTEM VALUE VALUES (1, 1, 2, '2026-12-15 15:51:32.790748', '2027-01-15 15:51:32.790748', NULL);
-INSERT INTO public.subscription (subscription_id, user_id, plan_id, started_at, expires_at, cancelled_at) OVERRIDING SYSTEM VALUE VALUES (2, 2, 1, '2026-12-14 15:58:33.551415', '2027-01-13 15:58:33.551415', '2026-12-16 16:00:23.567158');
-INSERT INTO public.subscription (subscription_id, user_id, plan_id, started_at, expires_at, cancelled_at) OVERRIDING SYSTEM VALUE VALUES (4, 7, 2, '2026-12-17 18:49:13', '2027-12-17 18:49:18', NULL);
-
-
---
--- TOC entry 5330 (class 0 OID 18875)
--- Dependencies: 228
--- Data for Name: subscription_plan; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.subscription_plan (plan_id, name, price, period_days) OVERRIDING SYSTEM VALUE VALUES (1, 'Базовый', 199.00, 30);
-INSERT INTO public.subscription_plan (plan_id, name, price, period_days) OVERRIDING SYSTEM VALUE VALUES (2, 'Премиум', 299.00, 30);
-INSERT INTO public.subscription_plan (plan_id, name, price, period_days) OVERRIDING SYSTEM VALUE VALUES (3, 'Годовой максимум', 2490.00, 365);
-
-
---
--- TOC entry 5350 (class 0 OID 19094)
--- Dependencies: 248
--- Data for Name: track; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (3, 'HDMI', 3, 'https://examplee.com', 139, NULL, 5, 2, 6, 'TeamSESH', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-01-18');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (4, 'Planet Caravan (Remastered 2009)', 4, 'https://exampleee.com', 168, NULL, 3, 6, 3, 'Vertigo', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-01-19');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (5, 'Heroes', 5, 'https://example.com', 371, NULL, 2, 8, 9, 'RCA Records', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-01-20');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (7, 'Not In Love', 1, 'https://example.com/not_in_love.mp3', 200, NULL, 4, 1, 1, 'Polydor Records', 'Опубликован', 2, '2026-12-16 15:53:08.363205', '2026-12-16');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (6, 'Духовная нищанка', 6, 'https://exampleeee.com', 210, NULL, 5, 13, 11, 'Антихайп', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-12-16');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (8, 'Новый сингл (на модерации)', 1, 'https://example.com/new_single.mp3', 195, NULL, 4, 1, 1, 'Polydor Records', 'Снят', 2, '2026-12-16 16:13:11.82446', '2026-12-16');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (1, 'Celestica', 1, 'https://example.com', 186, 1, 4, 1, 1, 'Polydor Records', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-01-15');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (2, 'Creep', 2, 'https://example.com', 238, NULL, 4, 3, 3, 'Parlophone', 'Опубликован', 2, '2026-12-03 01:17:27.706122', '2026-01-16');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (10, 'ploho', 2, 'http://127.0.0.1:5000/static/audio/файл.mp3', 1, NULL, 1, 13, 3, NULL, 'Отклонён', 2, '2026-12-17 18:15:46.334175', NULL);
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (11, 'По краю острова', 9, 'http://127.0.0.1:5000/static/audio/файл.mp3', 221, 8, 1, 15, 8, NULL, 'Опубликован', 2, '2026-12-17 18:40:13.073313', '2026-12-17');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (13, 'All I Need', 2, 'http://127.0.0.1:5000/static/audio/файл.mp3', 289, 10, 3, 3, 3, 'LLLP, XL', 'На модерации', 2, '2026-12-17 19:22:59.283309', NULL);
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (14, 'Street Spirit', 2, 'http://127.0.0.1:5000/static/audio/файл.mp3', 323, NULL, 1, 3, NULL, NULL, 'На модерации', 2, '2026-12-17 19:24:01.428757', NULL);
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (9, 'Sunrise (0+)', 1, 'https://example.com/sunrise.mp3', 180, NULL, 1, 1, 1, 'Polydor Records', 'Опубликован', 2, '2026-12-17 01:20:02.734403', '2026-12-17');
-INSERT INTO public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) OVERRIDING SYSTEM VALUE VALUES (12, 'Город устал', 9, 'http://127.0.0.1:5000/static/audio/файл.mp3', 267, 9, 4, 15, 17, 'SPRL', 'Опубликован', 2, '2026-12-17 19:18:26.349533', '2026-12-17');
+COPY public.listening (listening_id, user_id, track_id, started_at, seconds_played) FROM stdin;
+1	1	1	2026-01-20 18:00:00	228
+2	1	2	2026-01-20 18:05:00	238
+3	2	3	2026-01-21 09:15:00	139
+4	1	1	2026-01-20 18:00:00	228
+5	1	2	2026-01-20 18:05:00	238
+6	2	3	2026-01-21 09:15:00	139
+7	1	5	2026-12-16 02:01:01.423484	0
+9	1	1	2026-12-16 02:01:25.463266	0
+8	1	5	2026-12-16 02:01:07.627495	0
+10	1	1	2026-12-16 14:54:25.973949	180
+11	2	7	2026-12-16 13:57:12.259686	200
+12	6	2	2026-12-16 16:08:06.593478	0
+13	2	1	2026-12-16 16:31:18.709349	0
+14	2	2	2026-12-16 16:32:05.258215	0
+15	2	1	2026-12-16 16:32:06.39548	0
+16	2	3	2026-12-16 16:32:07.347224	0
+17	2	4	2026-12-16 16:32:08.118545	0
+18	2	5	2026-12-16 16:32:09.071094	0
+19	2	6	2026-12-16 16:32:09.999662	0
+20	2	7	2026-12-16 16:32:13.515165	0
+21	1	9	2026-12-17 01:37:13.791041	0
+22	1	9	2026-12-17 15:01:44.701524	0
+23	1	1	2026-12-17 16:22:49.802922	0
+24	1	1	2026-12-17 16:23:34.315939	0
+25	1	2	2026-12-17 16:23:36.913617	0
+26	2	9	2026-12-17 16:27:18.626957	0
+27	2	3	2026-12-17 16:27:33.656057	0
+28	1	11	2026-12-17 18:41:34.216208	0
+29	1	12	2026-12-17 20:58:09.741793	0
+\.
 
 
 --
--- TOC entry 5351 (class 0 OID 19146)
--- Dependencies: 249
--- Data for Name: track_featured_artist; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: lyric; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.track_featured_artist (track_id, artist_id, "position") VALUES (10, 8, 1);
-INSERT INTO public.track_featured_artist (track_id, artist_id, "position") VALUES (11, 8, 1);
-
-
---
--- TOC entry 5352 (class 0 OID 19171)
--- Dependencies: 250
--- Data for Name: track_person; Type: TABLE DATA; Schema: public; Owner: -
---
-
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (12, 35, 'Автор музыки');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (12, 26, 'Автор текста');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (12, 36, 'Автор музыки');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (13, 5, 'Автор музыки');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (13, 6, 'Автор музыки');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (13, 41, 'Автор текста');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (13, 27, 'Автор текста');
-INSERT INTO public.track_person (track_id, person_id, role) VALUES (13, 40, 'Автор музыки');
+COPY public.lyric (lyric_id, track_id, text) FROM stdin;
+6	4	We sail through endless skies, stars shine like eyes...
+4	1	It's hard to say, it's hard to say...
+5	2	When you were here before, couldn't look you in the eye....
+10	11	Прохладная осень, лёгкий шелест дубин\r\nСтучат молоточки по клавишам спин\r\nЭта песня простая, её ноты просты...
+\.
 
 
 --
--- TOC entry 5333 (class 0 OID 18914)
--- Dependencies: 231
--- Data for Name: user_role; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: moderation_decision; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.user_role (user_id, role_id) VALUES (1, 1);
-INSERT INTO public.user_role (user_id, role_id) VALUES (2, 1);
-INSERT INTO public.user_role (user_id, role_id) VALUES (2, 2);
-INSERT INTO public.user_role (user_id, role_id) VALUES (3, 3);
-INSERT INTO public.user_role (user_id, role_id) VALUES (4, 4);
-INSERT INTO public.user_role (user_id, role_id) VALUES (4, 5);
-INSERT INTO public.user_role (user_id, role_id) VALUES (6, 1);
-INSERT INTO public.user_role (user_id, role_id) VALUES (7, 1);
-INSERT INTO public.user_role (user_id, role_id) VALUES (4, 3);
-INSERT INTO public.user_role (user_id, role_id) VALUES (7, 4);
-
-
---
--- TOC entry 5373 (class 0 OID 0)
--- Dependencies: 263
--- Name: action_log_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
-
-SELECT pg_catalog.setval('public.action_log_log_id_seq', 29, true);
+COPY public.moderation_decision (decision_id, track_id, moderator_id, decision, reason, decided_at) FROM stdin;
+1	1	3	Одобрен	\N	2026-12-03 01:23:26.597583
+2	2	3	Одобрен	\N	2026-12-03 01:23:26.597583
+3	1	3	Одобрен	\N	2026-12-03 01:23:30.343212
+4	2	3	Одобрен	\N	2026-12-03 01:23:30.343212
+5	6	3	Одобрен	\N	2026-12-16 15:56:43.612138
+6	2	3	Одобрен	\N	2026-12-17 17:17:02.643219
+7	10	3	Отклонён	Не может быть такого трека	2026-12-17 18:28:43.239617
+8	11	3	Одобрен	\N	2026-12-17 18:41:03.216665
+9	12	3	Одобрен	\N	2026-12-17 19:26:49.309686
+10	3	3	Одобрен	\N	2026-12-03 01:23:26.597583
+11	4	3	Одобрен	\N	2026-12-03 01:23:26.597583
+12	5	3	Одобрен	\N	2026-12-03 01:23:26.597583
+13	7	3	Одобрен	\N	2026-12-16 15:53:08.363205
+14	9	3	Одобрен	\N	2026-12-17 01:20:02.734403
+\.
 
 
 --
--- TOC entry 5374 (class 0 OID 0)
--- Dependencies: 223
--- Name: age_rating_age_rating_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Data for Name: payment; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.payment (payment_id, user_id, subscription_id, amount, paid_at, external_id) FROM stdin;
+1	1	1	299.00	2026-01-10 10:04:55	pay_001
+2	2	2	199.00	2026-01-12 11:59:50	pay_002
+\.
+
+
+--
+-- Data for Name: person; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.person (person_id, name) FROM stdin;
+1	Ethan Kath
+2	Alice Glass
+3	Scott Arceneaux Jr.
+4	Aristos Petrou
+5	Thom Yorke
+6	Jonny Greenwood
+7	Colin Greenwood
+8	Ed O'Brien
+9	Philip Selway
+10	Albert Hammond
+11	Mike Hazlewood
+12	Rick Smith
+13	Karl Hyde
+14	Darren Emerson
+15	William Pulliam
+16	Al Tanner
+17	Eric Dingus
+18	Elmo Kennedy O'Connor
+19	Tony Iommi
+20	Geezer Butler
+21	Bill Ward
+22	Ozzy Osbourne
+23	Chris Cornell
+24	David Bowie
+25	Rodrigo Amarante
+26	Вячеслав Карелин
+27	Brian Burton
+28	Gian Franco Reverberi
+29	Gian Piero Reverberi
+30	Thomas Callaway
+31	Billy Idol
+32	Steve Stevens
+33	RXLLIN
+34	Neil Halstead
+35	Роман Неумоев
+36	Андрей Дегтярёв
+37	Ethan Kath
+38	Alice Glass
+39	Scott Arceneaux Jr.
+40	Aristos Petrou
+41	Thom Yorke
+42	Jonny Greenwood
+43	Colin Greenwood
+44	Ed O'Brien
+45	Philip Selway
+46	Albert Hammond
+47	Mike Hazlewood
+48	Rick Smith
+49	Karl Hyde
+50	Darren Emerson
+51	William Pulliam
+52	Al Tanner
+53	Eric Dingus
+54	Elmo Kennedy O'Connor
+55	Tony Iommi
+56	Geezer Butler
+57	Bill Ward
+58	Ozzy Osbourne
+59	Chris Cornell
+60	David Bowie
+61	Rodrigo Amarante
+62	Вячеслав Карелин
+63	Brian Burton
+64	Gian Franco Reverberi
+65	Gian Piero Reverberi
+66	Thomas Callaway
+67	Billy Idol
+68	Steve Stevens
+69	RXLLIN
+70	Neil Halstead
+71	Роман Неумоев
+72	Андрей Дегтярёв
+\.
+
+
+--
+-- Data for Name: playlist; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.playlist (playlist_id, title, image_id, description, kind, created_by, is_blocked, is_private, album, compilation, main_artist_id, release_date, created_at, updated_at) FROM stdin;
+3	for making soap	\N	\N	Пользовательский	1	t	f	f	f	\N	\N	2026-12-16 16:10:42.342639	2026-12-17 01:50:14.33112
+1	Для мыловарения	5	Пока топится жир	Пользовательский	1	f	f	f	f	\N	\N	2026-12-03 01:19:43.631166	2026-12-17 02:00:20.397011
+4	а	\N	\N	Пользовательский	1	t	f	f	f	\N	\N	2026-12-17 15:59:36.805389	2026-12-17 15:59:36.805389
+2	Pablo Honey	\N	Студийный альбом Radiohead	Редакционный	4	f	f	t	f	2	1993-02-22	2026-12-03 01:19:43.631166	2026-12-17 22:37:25.645392
+10	проверка	\N	\N	Редакционный	4	f	f	f	t	\N	2026-12-17	2026-12-17 22:44:43.788966	2026-12-17 22:44:43.788966
+\.
+
+
+--
+-- Data for Name: playlist_track; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.playlist_track (playlist_id, track_id, "position", added_at) FROM stdin;
+1	1	1	2026-12-03 01:20:03.353957
+1	3	2	2026-12-03 01:20:03.353957
+2	2	1	2026-12-03 01:20:03.353957
+1	7	3	2026-12-16 15:55:19.85293
+10	3	1	2026-12-17 22:48:21.15022
+\.
+
+
+--
+-- Data for Name: refund; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.refund (refund_id, payment_id, amount, reason, refunded_at, external_id) FROM stdin;
+1	2	50.00	Частичный возврат при отмене	2026-01-20 15:05:00	ref_001
+3	2	149.00	Полный возврат по обращению слушателя	2026-12-16 16:00:09.881219	ref_full_002
+\.
+
+
+--
+-- Data for Name: role; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.role (role_id, name) FROM stdin;
+1	Слушатель
+2	Представитель исполнителя
+3	Модератор
+4	Редактор
+5	Администратор
+\.
+
+
+--
+-- Data for Name: subscription; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.subscription (subscription_id, user_id, plan_id, started_at, expires_at, cancelled_at) FROM stdin;
+1	1	2	2026-12-15 15:51:32.790748	2027-01-15 15:51:32.790748	\N
+2	2	1	2026-12-14 15:58:33.551415	2027-01-13 15:58:33.551415	2026-12-16 16:00:23.567158
+4	7	2	2026-12-17 18:49:13	2027-12-17 18:49:18	\N
+\.
+
+
+--
+-- Data for Name: subscription_plan; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.subscription_plan (plan_id, name, price, period_days) FROM stdin;
+1	Базовый	199.00	30
+2	Премиум	299.00	30
+3	Годовой максимум	2490.00	365
+\.
+
+
+--
+-- Data for Name: track; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.track (track_id, title, main_artist_id, audio_url, duration_sec, image_id, age_rating_id, genre_id, label_id, phonogram_source, status, proposed_by, created_at, published_at) FROM stdin;
+3	HDMI	3	https://examplee.com	139	\N	5	2	6	TeamSESH	Опубликован	2	2026-12-03 01:17:27.706122	2026-01-18
+4	Planet Caravan (Remastered 2009)	4	https://exampleee.com	168	\N	3	6	3	Vertigo	Опубликован	2	2026-12-03 01:17:27.706122	2026-01-19
+5	Heroes	5	https://example.com	371	\N	2	8	9	RCA Records	Опубликован	2	2026-12-03 01:17:27.706122	2026-01-20
+7	Not In Love	1	https://example.com/not_in_love.mp3	200	\N	4	1	1	Polydor Records	Опубликован	2	2026-12-16 15:53:08.363205	2026-12-16
+6	Духовная нищанка	6	https://exampleeee.com	210	\N	5	13	11	Антихайп	Опубликован	2	2026-12-03 01:17:27.706122	2026-12-16
+8	Новый сингл (на модерации)	1	https://example.com/new_single.mp3	195	\N	4	1	1	Polydor Records	Снят	2	2026-12-16 16:13:11.82446	2026-12-16
+1	Celestica	1	https://example.com	186	1	4	1	1	Polydor Records	Опубликован	2	2026-12-03 01:17:27.706122	2026-01-15
+2	Creep	2	https://example.com	238	\N	4	3	3	Parlophone	Опубликован	2	2026-12-03 01:17:27.706122	2026-01-16
+10	ploho	2	http://127.0.0.1:5000/static/audio/файл.mp3	1	\N	1	13	3	\N	Отклонён	2	2026-12-17 18:15:46.334175	\N
+11	По краю острова	9	http://127.0.0.1:5000/static/audio/файл.mp3	221	8	1	15	8	\N	Опубликован	2	2026-12-17 18:40:13.073313	2026-12-17
+13	All I Need	2	http://127.0.0.1:5000/static/audio/файл.mp3	289	10	3	3	3	LLLP, XL	На модерации	2	2026-12-17 19:22:59.283309	\N
+14	Street Spirit	2	http://127.0.0.1:5000/static/audio/файл.mp3	323	\N	1	3	\N	\N	На модерации	2	2026-12-17 19:24:01.428757	\N
+9	Sunrise (0+)	1	https://example.com/sunrise.mp3	180	\N	1	1	1	Polydor Records	Опубликован	2	2026-12-17 01:20:02.734403	2026-12-17
+12	Город устал	9	http://127.0.0.1:5000/static/audio/файл.mp3	267	9	4	15	17	SPRL	Опубликован	2	2026-12-17 19:18:26.349533	2026-12-17
+\.
+
+
+--
+-- Data for Name: track_featured_artist; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.track_featured_artist (track_id, artist_id, "position") FROM stdin;
+10	8	1
+11	8	1
+\.
+
+
+--
+-- Data for Name: track_person; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.track_person (track_id, person_id, role) FROM stdin;
+12	35	Автор музыки
+12	26	Автор текста
+12	36	Автор музыки
+13	5	Автор музыки
+13	6	Автор музыки
+13	41	Автор текста
+13	27	Автор текста
+13	40	Автор музыки
+\.
+
+
+--
+-- Data for Name: user_role; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.user_role (user_id, role_id) FROM stdin;
+1	1
+2	1
+2	2
+3	3
+4	4
+4	5
+6	1
+7	1
+4	3
+7	4
+\.
+
+
+--
+-- Name: action_log_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.action_log_log_id_seq', 37, true);
+
+
+--
+-- Name: age_rating_age_rating_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.age_rating_age_rating_id_seq', 7, true);
 
 
 --
--- TOC entry 5375 (class 0 OID 0)
--- Dependencies: 229
--- Name: app_user_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: app_user_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.app_user_user_id_seq', 7, true);
 
 
 --
--- TOC entry 5376 (class 0 OID 0)
--- Dependencies: 240
--- Name: artist_artist_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: artist_artist_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.artist_artist_id_seq', 9, true);
 
 
 --
--- TOC entry 5377 (class 0 OID 0)
--- Dependencies: 243
--- Name: artist_user_count_artist_user_count_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: artist_user_count_artist_user_count_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.artist_user_count_artist_user_count_id_seq', 4, true);
 
 
 --
--- TOC entry 5378 (class 0 OID 0)
--- Dependencies: 221
--- Name: genre_genre_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: genre_genre_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.genre_genre_id_seq', 16, true);
 
 
 --
--- TOC entry 5379 (class 0 OID 0)
--- Dependencies: 238
--- Name: image_image_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: image_image_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.image_image_id_seq', 10, true);
 
 
 --
--- TOC entry 5380 (class 0 OID 0)
--- Dependencies: 225
--- Name: label_label_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: label_label_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.label_label_id_seq', 19, true);
 
 
 --
--- TOC entry 5381 (class 0 OID 0)
--- Dependencies: 258
--- Name: listening_listening_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: listening_listening_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.listening_listening_id_seq', 28, true);
+SELECT pg_catalog.setval('public.listening_listening_id_seq', 29, true);
 
 
 --
--- TOC entry 5382 (class 0 OID 0)
--- Dependencies: 251
--- Name: lyric_lyric_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: lyric_lyric_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.lyric_lyric_id_seq', 10, true);
 
 
 --
--- TOC entry 5383 (class 0 OID 0)
--- Dependencies: 261
--- Name: moderation_decision_decision_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: moderation_decision_decision_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.moderation_decision_decision_id_seq', 9, true);
+SELECT pg_catalog.setval('public.moderation_decision_decision_id_seq', 14, true);
 
 
 --
--- TOC entry 5384 (class 0 OID 0)
--- Dependencies: 234
--- Name: payment_payment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: payment_payment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.payment_payment_id_seq', 3, true);
 
 
 --
--- TOC entry 5385 (class 0 OID 0)
--- Dependencies: 245
--- Name: person_person_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: person_person_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.person_person_id_seq', 72, true);
 
 
 --
--- TOC entry 5386 (class 0 OID 0)
--- Dependencies: 253
--- Name: playlist_playlist_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: playlist_playlist_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.playlist_playlist_id_seq', 4, true);
+SELECT pg_catalog.setval('public.playlist_playlist_id_seq', 10, true);
 
 
 --
--- TOC entry 5387 (class 0 OID 0)
--- Dependencies: 236
--- Name: refund_refund_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: refund_refund_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.refund_refund_id_seq', 3, true);
 
 
 --
--- TOC entry 5388 (class 0 OID 0)
--- Dependencies: 219
--- Name: role_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: role_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.role_role_id_seq', 10, true);
 
 
 --
--- TOC entry 5389 (class 0 OID 0)
--- Dependencies: 227
--- Name: subscription_plan_plan_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: subscription_plan_plan_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.subscription_plan_plan_id_seq', 5, true);
 
 
 --
--- TOC entry 5390 (class 0 OID 0)
--- Dependencies: 232
--- Name: subscription_subscription_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: subscription_subscription_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.subscription_subscription_id_seq', 4, true);
 
 
 --
--- TOC entry 5391 (class 0 OID 0)
--- Dependencies: 247
--- Name: track_track_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: track_track_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.track_track_id_seq', 14, true);
 
 
 --
--- TOC entry 5130 (class 2606 OID 19402)
--- Name: action_log action_log_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: action_log action_log_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.action_log
@@ -1574,8 +1564,7 @@ ALTER TABLE ONLY public.action_log
 
 
 --
--- TOC entry 5048 (class 2606 OID 18861)
--- Name: age_rating age_rating_code_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: age_rating age_rating_code_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.age_rating
@@ -1583,8 +1572,7 @@ ALTER TABLE ONLY public.age_rating
 
 
 --
--- TOC entry 5050 (class 2606 OID 18863)
--- Name: age_rating age_rating_min_age_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: age_rating age_rating_min_age_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.age_rating
@@ -1592,8 +1580,7 @@ ALTER TABLE ONLY public.age_rating
 
 
 --
--- TOC entry 5052 (class 2606 OID 18859)
--- Name: age_rating age_rating_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: age_rating age_rating_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.age_rating
@@ -1601,8 +1588,7 @@ ALTER TABLE ONLY public.age_rating
 
 
 --
--- TOC entry 5062 (class 2606 OID 18911)
--- Name: app_user app_user_email_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: app_user app_user_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.app_user
@@ -1610,8 +1596,7 @@ ALTER TABLE ONLY public.app_user
 
 
 --
--- TOC entry 5064 (class 2606 OID 18913)
--- Name: app_user app_user_nickname_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: app_user app_user_nickname_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.app_user
@@ -1619,8 +1604,7 @@ ALTER TABLE ONLY public.app_user
 
 
 --
--- TOC entry 5066 (class 2606 OID 18909)
--- Name: app_user app_user_phone_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: app_user app_user_phone_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.app_user
@@ -1628,8 +1612,7 @@ ALTER TABLE ONLY public.app_user
 
 
 --
--- TOC entry 5068 (class 2606 OID 18907)
--- Name: app_user app_user_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: app_user app_user_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.app_user
@@ -1637,8 +1620,7 @@ ALTER TABLE ONLY public.app_user
 
 
 --
--- TOC entry 5088 (class 2606 OID 19033)
--- Name: artist artist_image_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist artist_image_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist
@@ -1646,8 +1628,7 @@ ALTER TABLE ONLY public.artist
 
 
 --
--- TOC entry 5090 (class 2606 OID 19031)
--- Name: artist artist_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist artist_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist
@@ -1655,8 +1636,7 @@ ALTER TABLE ONLY public.artist
 
 
 --
--- TOC entry 5092 (class 2606 OID 19029)
--- Name: artist artist_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist artist_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist
@@ -1664,8 +1644,7 @@ ALTER TABLE ONLY public.artist
 
 
 --
--- TOC entry 5094 (class 2606 OID 19045)
--- Name: artist_representative artist_representative_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_representative artist_representative_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_representative
@@ -1673,8 +1652,7 @@ ALTER TABLE ONLY public.artist_representative
 
 
 --
--- TOC entry 5096 (class 2606 OID 19070)
--- Name: artist_user_count artist_user_count_artist_id_period_month_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_user_count artist_user_count_artist_id_period_month_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_user_count
@@ -1682,8 +1660,7 @@ ALTER TABLE ONLY public.artist_user_count
 
 
 --
--- TOC entry 5098 (class 2606 OID 19068)
--- Name: artist_user_count artist_user_count_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_user_count artist_user_count_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_user_count
@@ -1691,8 +1668,7 @@ ALTER TABLE ONLY public.artist_user_count
 
 
 --
--- TOC entry 5124 (class 2606 OID 19352)
--- Name: chart_entry chart_entry_period_month_position_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: chart_entry chart_entry_period_month_position_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.chart_entry
@@ -1700,8 +1676,7 @@ ALTER TABLE ONLY public.chart_entry
 
 
 --
--- TOC entry 5126 (class 2606 OID 19350)
--- Name: chart_entry chart_entry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: chart_entry chart_entry_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.chart_entry
@@ -1709,8 +1684,7 @@ ALTER TABLE ONLY public.chart_entry
 
 
 --
--- TOC entry 5120 (class 2606 OID 19306)
--- Name: favorite_playlist favorite_playlist_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_playlist favorite_playlist_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_playlist
@@ -1718,8 +1692,7 @@ ALTER TABLE ONLY public.favorite_playlist
 
 
 --
--- TOC entry 5118 (class 2606 OID 19287)
--- Name: favorite_track favorite_track_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_track favorite_track_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_track
@@ -1727,8 +1700,7 @@ ALTER TABLE ONLY public.favorite_track
 
 
 --
--- TOC entry 5044 (class 2606 OID 18849)
--- Name: genre genre_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: genre genre_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.genre
@@ -1736,8 +1708,7 @@ ALTER TABLE ONLY public.genre
 
 
 --
--- TOC entry 5046 (class 2606 OID 18847)
--- Name: genre genre_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: genre genre_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.genre
@@ -1745,8 +1716,7 @@ ALTER TABLE ONLY public.genre
 
 
 --
--- TOC entry 5084 (class 2606 OID 19012)
--- Name: image image_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: image image_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.image
@@ -1754,8 +1724,7 @@ ALTER TABLE ONLY public.image
 
 
 --
--- TOC entry 5086 (class 2606 OID 19014)
--- Name: image image_url_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: image image_url_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.image
@@ -1763,8 +1732,7 @@ ALTER TABLE ONLY public.image
 
 
 --
--- TOC entry 5054 (class 2606 OID 18873)
--- Name: label label_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: label label_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.label
@@ -1772,8 +1740,7 @@ ALTER TABLE ONLY public.label
 
 
 --
--- TOC entry 5056 (class 2606 OID 18871)
--- Name: label label_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: label label_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.label
@@ -1781,8 +1748,7 @@ ALTER TABLE ONLY public.label
 
 
 --
--- TOC entry 5122 (class 2606 OID 19329)
--- Name: listening listening_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: listening listening_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.listening
@@ -1790,8 +1756,7 @@ ALTER TABLE ONLY public.listening
 
 
 --
--- TOC entry 5108 (class 2606 OID 19199)
--- Name: lyric lyric_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: lyric lyric_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.lyric
@@ -1799,8 +1764,7 @@ ALTER TABLE ONLY public.lyric
 
 
 --
--- TOC entry 5110 (class 2606 OID 19201)
--- Name: lyric lyric_track_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: lyric lyric_track_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.lyric
@@ -1808,8 +1772,7 @@ ALTER TABLE ONLY public.lyric
 
 
 --
--- TOC entry 5128 (class 2606 OID 19379)
--- Name: moderation_decision moderation_decision_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: moderation_decision moderation_decision_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.moderation_decision
@@ -1817,8 +1780,7 @@ ALTER TABLE ONLY public.moderation_decision
 
 
 --
--- TOC entry 5074 (class 2606 OID 18970)
--- Name: payment payment_external_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: payment payment_external_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.payment
@@ -1826,8 +1788,7 @@ ALTER TABLE ONLY public.payment
 
 
 --
--- TOC entry 5076 (class 2606 OID 18966)
--- Name: payment payment_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: payment payment_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.payment
@@ -1835,8 +1796,7 @@ ALTER TABLE ONLY public.payment
 
 
 --
--- TOC entry 5078 (class 2606 OID 18968)
--- Name: payment payment_subscription_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: payment payment_subscription_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.payment
@@ -1844,8 +1804,7 @@ ALTER TABLE ONLY public.payment
 
 
 --
--- TOC entry 5100 (class 2606 OID 19083)
--- Name: person person_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: person person_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.person
@@ -1853,8 +1812,7 @@ ALTER TABLE ONLY public.person
 
 
 --
--- TOC entry 5112 (class 2606 OID 19240)
--- Name: playlist playlist_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist playlist_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist
@@ -1862,8 +1820,7 @@ ALTER TABLE ONLY public.playlist
 
 
 --
--- TOC entry 5114 (class 2606 OID 19266)
--- Name: playlist_track playlist_track_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist_track playlist_track_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist_track
@@ -1871,8 +1828,7 @@ ALTER TABLE ONLY public.playlist_track
 
 
 --
--- TOC entry 5116 (class 2606 OID 19268)
--- Name: playlist_track playlist_track_playlist_id_position_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist_track playlist_track_playlist_id_position_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist_track
@@ -1880,8 +1836,7 @@ ALTER TABLE ONLY public.playlist_track
 
 
 --
--- TOC entry 5080 (class 2606 OID 18994)
--- Name: refund refund_external_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: refund refund_external_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.refund
@@ -1889,8 +1844,7 @@ ALTER TABLE ONLY public.refund
 
 
 --
--- TOC entry 5082 (class 2606 OID 18992)
--- Name: refund refund_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: refund refund_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.refund
@@ -1898,8 +1852,7 @@ ALTER TABLE ONLY public.refund
 
 
 --
--- TOC entry 5040 (class 2606 OID 18839)
--- Name: role role_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: role role_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.role
@@ -1907,8 +1860,7 @@ ALTER TABLE ONLY public.role
 
 
 --
--- TOC entry 5042 (class 2606 OID 18837)
--- Name: role role_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: role role_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.role
@@ -1916,8 +1868,7 @@ ALTER TABLE ONLY public.role
 
 
 --
--- TOC entry 5072 (class 2606 OID 18943)
--- Name: subscription subscription_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: subscription subscription_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.subscription
@@ -1925,8 +1876,7 @@ ALTER TABLE ONLY public.subscription
 
 
 --
--- TOC entry 5058 (class 2606 OID 18887)
--- Name: subscription_plan subscription_plan_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: subscription_plan subscription_plan_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.subscription_plan
@@ -1934,8 +1884,7 @@ ALTER TABLE ONLY public.subscription_plan
 
 
 --
--- TOC entry 5060 (class 2606 OID 18885)
--- Name: subscription_plan subscription_plan_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: subscription_plan subscription_plan_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.subscription_plan
@@ -1943,8 +1892,7 @@ ALTER TABLE ONLY public.subscription_plan
 
 
 --
--- TOC entry 5104 (class 2606 OID 19154)
--- Name: track_featured_artist track_featured_artist_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: track_featured_artist track_featured_artist_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_featured_artist
@@ -1952,8 +1900,7 @@ ALTER TABLE ONLY public.track_featured_artist
 
 
 --
--- TOC entry 5106 (class 2606 OID 19178)
--- Name: track_person track_person_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: track_person track_person_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_person
@@ -1961,8 +1908,7 @@ ALTER TABLE ONLY public.track_person
 
 
 --
--- TOC entry 5102 (class 2606 OID 19115)
--- Name: track track_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -1970,8 +1916,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5070 (class 2606 OID 18920)
--- Name: user_role user_role_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: user_role user_role_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_role
@@ -1979,48 +1924,42 @@ ALTER TABLE ONLY public.user_role
 
 
 --
--- TOC entry 5172 (class 2620 OID 19415)
--- Name: playlist_track trg_check_album_immutable; Type: TRIGGER; Schema: public; Owner: -
+-- Name: playlist_track trg_check_album_immutable; Type: TRIGGER; Schema: public; Owner: postgres
 --
 
 CREATE TRIGGER trg_check_album_immutable BEFORE DELETE OR UPDATE ON public.playlist_track FOR EACH ROW EXECUTE FUNCTION public.check_album_immutable();
 
 
 --
--- TOC entry 5173 (class 2620 OID 19417)
--- Name: favorite_playlist trg_check_private_or_blocked; Type: TRIGGER; Schema: public; Owner: -
+-- Name: favorite_playlist trg_check_private_or_blocked; Type: TRIGGER; Schema: public; Owner: postgres
 --
 
 CREATE TRIGGER trg_check_private_or_blocked BEFORE INSERT ON public.favorite_playlist FOR EACH ROW EXECUTE FUNCTION public.check_private_or_blocked();
 
 
 --
--- TOC entry 5170 (class 2620 OID 19409)
--- Name: refund trg_check_refund_amount; Type: TRIGGER; Schema: public; Owner: -
+-- Name: refund trg_check_refund_amount; Type: TRIGGER; Schema: public; Owner: postgres
 --
 
 CREATE TRIGGER trg_check_refund_amount BEFORE INSERT OR UPDATE OF payment_id, amount ON public.refund FOR EACH ROW EXECUTE FUNCTION public.check_refund_amount();
 
 
 --
--- TOC entry 5169 (class 2620 OID 19411)
--- Name: subscription trg_check_subscription_overlap; Type: TRIGGER; Schema: public; Owner: -
+-- Name: subscription trg_check_subscription_overlap; Type: TRIGGER; Schema: public; Owner: postgres
 --
 
 CREATE TRIGGER trg_check_subscription_overlap BEFORE INSERT OR UPDATE OF user_id, started_at, expires_at, cancelled_at ON public.subscription FOR EACH ROW EXECUTE FUNCTION public.check_subscription_overlap();
 
 
 --
--- TOC entry 5171 (class 2620 OID 19413)
--- Name: track trg_check_track_representative; Type: TRIGGER; Schema: public; Owner: -
+-- Name: track trg_check_track_representative; Type: TRIGGER; Schema: public; Owner: postgres
 --
 
 CREATE TRIGGER trg_check_track_representative BEFORE INSERT OR UPDATE OF proposed_by, main_artist_id ON public.track FOR EACH ROW EXECUTE FUNCTION public.check_track_representative();
 
 
 --
--- TOC entry 5168 (class 2606 OID 19403)
--- Name: action_log action_log_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: action_log action_log_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.action_log
@@ -2028,8 +1967,7 @@ ALTER TABLE ONLY public.action_log
 
 
 --
--- TOC entry 5139 (class 2606 OID 19034)
--- Name: artist artist_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: artist artist_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist
@@ -2037,8 +1975,7 @@ ALTER TABLE ONLY public.artist
 
 
 --
--- TOC entry 5140 (class 2606 OID 19051)
--- Name: artist_representative artist_representative_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_representative artist_representative_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_representative
@@ -2046,8 +1983,7 @@ ALTER TABLE ONLY public.artist_representative
 
 
 --
--- TOC entry 5141 (class 2606 OID 19046)
--- Name: artist_representative artist_representative_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_representative artist_representative_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_representative
@@ -2055,8 +1991,7 @@ ALTER TABLE ONLY public.artist_representative
 
 
 --
--- TOC entry 5142 (class 2606 OID 19071)
--- Name: artist_user_count artist_user_count_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: artist_user_count artist_user_count_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.artist_user_count
@@ -2064,8 +1999,7 @@ ALTER TABLE ONLY public.artist_user_count
 
 
 --
--- TOC entry 5165 (class 2606 OID 19353)
--- Name: chart_entry chart_entry_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: chart_entry chart_entry_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.chart_entry
@@ -2073,8 +2007,7 @@ ALTER TABLE ONLY public.chart_entry
 
 
 --
--- TOC entry 5161 (class 2606 OID 19312)
--- Name: favorite_playlist favorite_playlist_playlist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_playlist favorite_playlist_playlist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_playlist
@@ -2082,8 +2015,7 @@ ALTER TABLE ONLY public.favorite_playlist
 
 
 --
--- TOC entry 5162 (class 2606 OID 19307)
--- Name: favorite_playlist favorite_playlist_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_playlist favorite_playlist_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_playlist
@@ -2091,8 +2023,7 @@ ALTER TABLE ONLY public.favorite_playlist
 
 
 --
--- TOC entry 5159 (class 2606 OID 19293)
--- Name: favorite_track favorite_track_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_track favorite_track_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_track
@@ -2100,8 +2031,7 @@ ALTER TABLE ONLY public.favorite_track
 
 
 --
--- TOC entry 5160 (class 2606 OID 19288)
--- Name: favorite_track favorite_track_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: favorite_track favorite_track_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.favorite_track
@@ -2109,8 +2039,7 @@ ALTER TABLE ONLY public.favorite_track
 
 
 --
--- TOC entry 5138 (class 2606 OID 19015)
--- Name: image image_uploaded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: image image_uploaded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.image
@@ -2118,8 +2047,7 @@ ALTER TABLE ONLY public.image
 
 
 --
--- TOC entry 5163 (class 2606 OID 19335)
--- Name: listening listening_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: listening listening_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.listening
@@ -2127,8 +2055,7 @@ ALTER TABLE ONLY public.listening
 
 
 --
--- TOC entry 5164 (class 2606 OID 19330)
--- Name: listening listening_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: listening listening_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.listening
@@ -2136,8 +2063,7 @@ ALTER TABLE ONLY public.listening
 
 
 --
--- TOC entry 5153 (class 2606 OID 19202)
--- Name: lyric lyric_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: lyric lyric_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.lyric
@@ -2145,8 +2071,7 @@ ALTER TABLE ONLY public.lyric
 
 
 --
--- TOC entry 5166 (class 2606 OID 19385)
--- Name: moderation_decision moderation_decision_moderator_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: moderation_decision moderation_decision_moderator_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.moderation_decision
@@ -2154,8 +2079,7 @@ ALTER TABLE ONLY public.moderation_decision
 
 
 --
--- TOC entry 5167 (class 2606 OID 19380)
--- Name: moderation_decision moderation_decision_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: moderation_decision moderation_decision_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.moderation_decision
@@ -2163,8 +2087,7 @@ ALTER TABLE ONLY public.moderation_decision
 
 
 --
--- TOC entry 5135 (class 2606 OID 18976)
--- Name: payment payment_subscription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: payment payment_subscription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.payment
@@ -2172,8 +2095,7 @@ ALTER TABLE ONLY public.payment
 
 
 --
--- TOC entry 5136 (class 2606 OID 18971)
--- Name: payment payment_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: payment payment_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.payment
@@ -2181,8 +2103,7 @@ ALTER TABLE ONLY public.payment
 
 
 --
--- TOC entry 5154 (class 2606 OID 19246)
--- Name: playlist playlist_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist playlist_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist
@@ -2190,8 +2111,7 @@ ALTER TABLE ONLY public.playlist
 
 
 --
--- TOC entry 5155 (class 2606 OID 19241)
--- Name: playlist playlist_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist playlist_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist
@@ -2199,8 +2119,7 @@ ALTER TABLE ONLY public.playlist
 
 
 --
--- TOC entry 5156 (class 2606 OID 19251)
--- Name: playlist playlist_main_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist playlist_main_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist
@@ -2208,8 +2127,7 @@ ALTER TABLE ONLY public.playlist
 
 
 --
--- TOC entry 5157 (class 2606 OID 19269)
--- Name: playlist_track playlist_track_playlist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist_track playlist_track_playlist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist_track
@@ -2217,8 +2135,7 @@ ALTER TABLE ONLY public.playlist_track
 
 
 --
--- TOC entry 5158 (class 2606 OID 19274)
--- Name: playlist_track playlist_track_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: playlist_track playlist_track_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.playlist_track
@@ -2226,8 +2143,7 @@ ALTER TABLE ONLY public.playlist_track
 
 
 --
--- TOC entry 5137 (class 2606 OID 18995)
--- Name: refund refund_payment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: refund refund_payment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.refund
@@ -2235,8 +2151,7 @@ ALTER TABLE ONLY public.refund
 
 
 --
--- TOC entry 5133 (class 2606 OID 18949)
--- Name: subscription subscription_plan_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: subscription subscription_plan_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.subscription
@@ -2244,8 +2159,7 @@ ALTER TABLE ONLY public.subscription
 
 
 --
--- TOC entry 5134 (class 2606 OID 18944)
--- Name: subscription subscription_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: subscription subscription_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.subscription
@@ -2253,8 +2167,7 @@ ALTER TABLE ONLY public.subscription
 
 
 --
--- TOC entry 5143 (class 2606 OID 19126)
--- Name: track track_age_rating_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_age_rating_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2262,8 +2175,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5149 (class 2606 OID 19160)
--- Name: track_featured_artist track_featured_artist_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track_featured_artist track_featured_artist_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_featured_artist
@@ -2271,8 +2183,7 @@ ALTER TABLE ONLY public.track_featured_artist
 
 
 --
--- TOC entry 5150 (class 2606 OID 19155)
--- Name: track_featured_artist track_featured_artist_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track_featured_artist track_featured_artist_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_featured_artist
@@ -2280,8 +2191,7 @@ ALTER TABLE ONLY public.track_featured_artist
 
 
 --
--- TOC entry 5144 (class 2606 OID 19131)
--- Name: track track_genre_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_genre_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2289,8 +2199,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5145 (class 2606 OID 19121)
--- Name: track track_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_image_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2298,8 +2207,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5146 (class 2606 OID 19136)
--- Name: track track_label_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_label_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2307,8 +2215,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5147 (class 2606 OID 19116)
--- Name: track track_main_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_main_artist_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2316,8 +2223,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5151 (class 2606 OID 19184)
--- Name: track_person track_person_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track_person track_person_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_person
@@ -2325,8 +2231,7 @@ ALTER TABLE ONLY public.track_person
 
 
 --
--- TOC entry 5152 (class 2606 OID 19179)
--- Name: track_person track_person_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track_person track_person_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track_person
@@ -2334,8 +2239,7 @@ ALTER TABLE ONLY public.track_person
 
 
 --
--- TOC entry 5148 (class 2606 OID 19141)
--- Name: track track_proposed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: track track_proposed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.track
@@ -2343,8 +2247,7 @@ ALTER TABLE ONLY public.track
 
 
 --
--- TOC entry 5131 (class 2606 OID 18926)
--- Name: user_role user_role_role_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: user_role user_role_role_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_role
@@ -2352,19 +2255,23 @@ ALTER TABLE ONLY public.user_role
 
 
 --
--- TOC entry 5132 (class 2606 OID 18921)
--- Name: user_role user_role_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: user_role user_role_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.user_role
     ADD CONSTRAINT user_role_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.app_user(user_id);
 
 
--- Completed on 2026-12-17 20:01:41
+--
+-- Name: SCHEMA public; Type: ACL; Schema: -; Owner: postgres
+--
+
+REVOKE USAGE ON SCHEMA public FROM PUBLIC;
+
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict ULSXXmGyjfKl9QklCp81hc28PH7lLqXdTWRDABFwLBnwdmmij72azadX8ZCkbCl
+\unrestrict EMWQXCat6g6AdAL3HaekiLa2aMrTK8JeoMck8BfrAvRoWOtuBndfHHf7M2YAu2A
 

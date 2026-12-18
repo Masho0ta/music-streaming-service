@@ -585,9 +585,9 @@ def log_action(cur, action, table, obj_id):
 
 # ───────────────────────── Вход, гость, регистрация ─────────────────────────
 def check_pw(stored, given):
-    if stored.startswith('pbkdf2:'):
-        return check_password_hash(stored, given)
-    return hmac.compare_digest(stored.encode(), given.encode())      # открытый пароль из тестовых данных дампа
+    if not stored.startswith('pbkdf2:'):
+        return False
+    return check_password_hash(stored, given)
 
 
 def load_session():
